@@ -194,8 +194,8 @@ multiplicativity with one index $0$, since $a_0 = \|\cdot\|$, and (S4) is
 witnessed by the approximant $A = S$. For (S5$'$) let $L$ have
 $\operatorname{rank}(L) \le n < \dim X$; then $\operatorname{range}(L)$
 is a proper finite-dimensional, hence closed, subspace of $X$, and Riesz's
-lemma provides, for every $r < 1$, a unit vector $x_0$ with
-$\|x_0 - L x_0\| \ge r$, so $\|\mathrm{id} - L\| \ge r$; letting
+lemma provides, for every $r < 1$, a vector $x_0 \ne 0$ with
+$\|x_0 - L x_0\| \ge r \|x_0\|$, so $\|\mathrm{id} - L\| \ge r$; letting
 $r \to 1$ and combining with $a_n(\mathrm{id}) \le \|\mathrm{id}\| = 1$
 gives $a_n(\mathrm{id}_X) = 1$. The classical (S5) on $\ell_2^{n+1}$ is the
 special case $X = \ell_2^{n+1}$. The argument needs neither the SVD nor
@@ -379,9 +379,18 @@ requires neither completeness of $\mathbb{K}$ nor Riesz's lemma.
 For $S \in \mathcal{L}(X, Y)$ and $n \in \mathbb{N}_0$,
 \[
 d_n(S) := \inf_{\substack{V \subseteq Y \\ \dim V \le n}}
-            \sup_{\|x\| \le 1} \inf_{v \in V} \|Sx - v\|.
+            \|\pi_V \circ S\| ,
 \]
+where $\pi_V : Y \to Y/V$ is the quotient map and $Y/V$ carries the quotient
+seminorm.
 \end{definition}
+
+When the norm values of $\mathbb{K}$ are dense in $[0, \infty)$, as for
+$\mathbb{R}$ and $\mathbb{C}$, $\|\pi_V \circ S\| = \sup_{\|x\| \le 1}
+\inf_{v \in V} \|Sx - v\|$, so $d_n(S)$ is the deviation of $S(B_X)$ from the
+best $n$-dimensional subspace. Over other fields the two can differ: on
+$\mathbb{Q}_2$ with the norm $\tfrac32 |x|_2$, the identity has norm $1$ while
+every point of the closed unit ball has norm at most $\tfrac34$.
 
 \begin{theorem}
 \label{thm:kolmogorov-is-snumber}
@@ -420,8 +429,9 @@ Taking the infimum over $V$ and $U$ gives both inequalities.
 (S2) and (S3) are the cases of additivity and multiplicativity with one
 index $0$; for (S4) take $V = \operatorname{range} S$. For (S5$'$), given a
 subspace $V$ of dimension $\le n < \dim X$, its closure is proper and
-Riesz's lemma produces unit vectors almost at distance $1$ from $V$, so
-$\|\pi_V\| = 1$ and $d_n(\mathrm{id}_X) = 1$.
+Riesz's lemma produces, for every $r < 1$, a vector $x \ne 0$ with
+$\operatorname{dist}(x, V) \ge r \|x\|$, so $\|\pi_V\| = 1$ and
+$d_n(\mathrm{id}_X) = 1$.
 \end{proof}
 
 The (S5$'$) step additionally needs $\mathbb{K}$ \emph{complete} (to close
@@ -2072,12 +2082,13 @@ operator.
 \chapter{Entropy numbers versus s-numbers}
 \label{ch:entropy-bounds}
 
-Among the s-number sequences, exactly two detect compactness on every
-Banach space: the Gelfand and the Kolmogorov numbers. The approximation
-numbers do not: a compact operator into a space without the approximation
-property is not a limit of finite-rank operators (Enflo), so the
-equivalence $a_n(S) \to 0 \iff S$ compact is available only on Hilbert
-spaces, where all s-numbers agree with $a_n$.
+The Gelfand and the Kolmogorov numbers detect compactness on every Banach
+space. The approximation numbers do so only under an extra hypothesis: a
+compact operator into a space without the approximation property is not a
+limit of finite-rank operators (Enflo). The equivalence
+$a_n(S) \to 0 \iff S$ compact holds for operators into spaces with the
+approximation property, in particular between Hilbert spaces, where all
+s-numbers agree with $a_n$.
 
 This chapter compares $c_n$, $d_n$ and $h_n$ with the entropy numbers of
 Chapter~\ref{ch:entropy}, in both directions: upper bounds for $c_n, d_n$ in
@@ -2347,7 +2358,8 @@ For every $S \in \mathcal{L}(X, Y)$ and $n \in \mathbb{N}_0$,
 \end{theorem}
 \begin{proof}
 \leanok
-First let $T$ be an operator between Hilbert spaces and $\gamma < a_n(T)$.
+First let $T$ be an operator between Hilbert spaces. If $a_n(T) = 0$ there is
+nothing to prove; otherwise let $0 < \gamma < a_n(T)$.
 The scalar factorisation (Theorem~\ref{thm:scalar-factorisation}) provides
 contractions $A, B$ with
 $B \circ T \circ A = \gamma \cdot \mathrm{id}$ on $\ell_2^{n+1}$; replacing

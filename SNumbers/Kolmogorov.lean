@@ -17,17 +17,20 @@ The Kolmogorov numbers `d_n S` of a continuous linear map `S : X →L[𝕜] Y`
 between normed `𝕜`-vector spaces measure the worst-case error of
 approximating the image `S(B_X)` by an `n`-dimensional subspace of `Y`.
 
-The classical definition is
-
-  `d_n S = inf_{V ⊆ Y, dim V ≤ n} sup_{x ∈ B_X} inf_{y ∈ V} ‖S x - y‖`,
-
-which we recast in terms of operator norms on quotient spaces:
+The definition uses operator norms on quotient spaces:
 
   `d_n S = inf_{V ⊆ Y, dim V ≤ n} ‖π_V ∘ S‖`,
 
-where `π_V : Y →L[𝕜] (Y ⧸ V)` is the canonical quotient map. The inner
-`inf_y ‖S x − y‖` is exactly the quotient norm `‖[S x]‖_{Y/V}`, and the
-outer `sup_{‖x‖ ≤ 1}` is the operator norm of the composition.
+where `π_V : Y →L[𝕜] (Y ⧸ V)` is the canonical quotient map. The quotient norm
+`‖[S x]‖_{Y/V}` is `inf_{y ∈ V} ‖S x − y‖`, and when the norm values of `𝕜` are dense
+(as for `ℝ` and `ℂ`) the operator norm is the supremum over the closed unit ball, which
+gives the classical form
+
+  `d_n S = inf_{V ⊆ Y, dim V ≤ n} sup_{x ∈ B_X} inf_{y ∈ V} ‖S x - y‖`.
+
+Over other fields the two forms can differ (on `ℚ₂` with the norm `(3/2)|x|₂` the identity
+has norm `1`, but every point of the closed unit ball has norm at most `3/4`); the quotient
+form is the one that satisfies the s-number axioms in general.
 
 The development requires `[NontriviallyNormedField 𝕜]` throughout, plus
 `[CompleteSpace 𝕜]` for (S5') (Riesz needs finite-dim subspaces of a
