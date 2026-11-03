@@ -66,6 +66,9 @@ axioms (S1c), (S1b), (S2), (S4):
   (the lift `T_{A,c}` needs density, and its codomain `ℓ¹(B_X)` must be
   complete).
 * (S5'): adds `[DenselyNormedField 𝕜] + [CompleteSpace 𝕜]` (Riesz).
+* Pietsch's identity `dₙ(S) = aₙ(S ∘ Q_X)`: `[DenselyNormedField 𝕜] + [CompleteSpace 𝕜]`
+  (the lifted approximant sums near-best points in a finite-dimensional subspace, which is
+  complete only over a complete field; over `ℚ`, `d₁(id_ℝ) = 0` but `a₁(Q_ℝ) = 1`).
 
 By contrast, the companion `SNumbers.Kolmogorov` proves (S3) under just
 `[NontriviallyNormedField 𝕜]` and no `[CompleteSpace X]`. The price paid
@@ -719,8 +722,9 @@ number `SNumbers.kolmogorovNumber S n` (the quotient/inf-sup form from
 `SNumbers.Kolmogorov`, valid on any normed space) equals the approximation
 number of the lift `S ∘ Q`, where `Q : ℓ¹(B_X) →L[𝕜] X` is the summation
 surjection. This identifies the two developments of the Kolmogorov numbers.
-`[CompleteSpace X]` is required only so that `Q` exists as a continuous map
-into `X` (it is an infinite series). -/
+`[CompleteSpace X]` makes `Q` a continuous map into `X` (it is an infinite
+series); `[CompleteSpace 𝕜]` makes the finite-dimensional subspace that
+carries the lifted approximant complete. -/
 theorem _root_.SNumbers.kolmogorovNumber_eq_approx (S : X →L[𝕜] Y) (n : ℕ) :
     SNumbers.kolmogorovNumber S n
       = approximationNumber (S.comp (Q : BallLp 𝕜 X →L[𝕜] X)) n :=

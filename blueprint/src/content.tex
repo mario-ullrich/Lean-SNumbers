@@ -164,9 +164,10 @@ a_n(S) := \inf \bigl\{ \|S - A\| : A \in \mathcal{L}(X, Y),
 \leanok
 \uses{def:strict-s-number-sequence, def:additive-sequence, def:multiplicative-sequence, def:approximation-number}
 Let $X, Y, Z$ be Banach spaces over $\mathbb{K}$. Then the approximation
-numbers $a = (a_n)_n$ form a \emph{strict} s-number sequence that is
-\emph{additive} and \emph{multiplicative}: they satisfy the axioms
-(S1)--(S5) and the strengthening (S5$'$), and for all
+numbers $a = (a_n)_n$ form an s-number sequence that is \emph{additive} and
+\emph{multiplicative}, and a \emph{strict} one if $\mathbb{K}$ is complete:
+they satisfy the axioms (S1)--(S5), the strengthening (S5$'$) for complete
+$\mathbb{K}$, and for all
 $n, m \in \mathbb{N}_0$,
 \[
   a_{n+m}(S + T) \le a_n(S) + a_m(T)
@@ -193,7 +194,8 @@ approximants. (S2) and (S3) are the cases of additivity and
 multiplicativity with one index $0$, since $a_0 = \|\cdot\|$, and (S4) is
 witnessed by the approximant $A = S$. For (S5$'$) let $L$ have
 $\operatorname{rank}(L) \le n < \dim X$; then $\operatorname{range}(L)$
-is a proper finite-dimensional, hence closed, subspace of $X$, and Riesz's
+is a proper finite-dimensional subspace of $X$, closed because $\mathbb{K}$
+is complete, and Riesz's
 lemma provides, for every $r < 1$, a vector $x_0 \ne 0$ with
 $\|x_0 - L x_0\| \ge r \|x_0\|$, so $\|\mathrm{id} - L\| \ge r$; letting
 $r \to 1$ and combining with $a_n(\mathrm{id}) \le \|\mathrm{id}\| = 1$
@@ -398,10 +400,10 @@ every point of the closed unit ball has norm at most $\tfrac34$.
 \leanok
 \uses{def:strict-s-number-sequence, def:additive-sequence, def:multiplicative-sequence, def:kolmogorov-number}
 Let $\mathbb{K}$ be a non-trivially normed field and $X, Y, Z$ normed spaces
-over $\mathbb{K}$. Then the Kolmogorov numbers $d = (d_n)_n$ form a
-\emph{strict} s-number sequence that is \emph{additive} and
-\emph{multiplicative}: they satisfy (S1)--(S5) and the strengthening
-(S5$'$), and for all $n, m \in \mathbb{N}_0$,
+over $\mathbb{K}$. Then the Kolmogorov numbers $d = (d_n)_n$ form an
+s-number sequence that is \emph{additive} and \emph{multiplicative}, and a
+\emph{strict} one if $\mathbb{K}$ is complete: they satisfy (S1)--(S5), the
+strengthening (S5$'$) for complete $\mathbb{K}$, and for all $n, m \in \mathbb{N}_0$,
 \[
   d_{n+m}(S + T) \le d_n(S) + d_m(T)
   \quad \text{for all } S, T \in \mathcal{L}(X, Y),
@@ -486,7 +488,8 @@ The lifting development assumes that $\mathbb{K}$ is a densely normed field
 (for the rescaling $|c| \searrow \|A\|$ in the ideal property (S3)) and that
 the source spaces $X$, $W$ are complete
 (so that $Q_X(\alpha)$ converges as a series in $X$), in addition to
-completeness of $\mathbb{K}$ for (S5$'$). On Banach spaces the two
+completeness of $\mathbb{K}$ for (S5$'$) and for Pietsch's identity. On
+Banach spaces over a complete densely normed field the two
 formalisations agree, by Pietsch's identity
 (Theorem~\ref{thm:pietsch-identity}).
 
@@ -495,9 +498,12 @@ formalisations agree, by Pietsch's identity
 \lean{SNumbers.kolmogorovNumber_eq_approx}
 \leanok
 \uses{def:approximation-number, def:kolmogorov-number}
-For every Banach space $X$ and every $S \in \mathcal{L}(X, Y)$, the
-canonical Kolmogorov number equals the approximation number of the lift:
-$d_n(S) = a_n(S \circ Q_X)$.
+Let $\mathbb{K}$ be a complete densely normed field. For every Banach space
+$X$ and every $S \in \mathcal{L}(X, Y)$, the canonical Kolmogorov number
+equals the approximation number of the lift: $d_n(S) = a_n(S \circ Q_X)$.
+Completeness of $\mathbb{K}$ is needed: over $\mathbb{Q}$, with
+$X = Y = \mathbb{R}$ and $S = \mathrm{id}$, one has $d_1(S) = 0$ because
+$\mathbb{Q}$ is dense in $\mathbb{R}$, while $a_1(Q_X) = 1$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -2083,9 +2089,9 @@ operator.
 \label{ch:entropy-bounds}
 
 The Gelfand and the Kolmogorov numbers detect compactness on every Banach
-space. The approximation numbers do so only under an extra hypothesis: a
-compact operator into a space without the approximation property is not a
-limit of finite-rank operators (Enflo). The equivalence
+space. The approximation numbers do so only under an extra hypothesis: every
+space without the approximation property is the target of a compact operator
+that is not a limit of finite-rank operators (Enflo). The equivalence
 $a_n(S) \to 0 \iff S$ compact holds for operators into spaces with the
 approximation property, in particular between Hilbert spaces, where all
 s-numbers agree with $a_n$.
