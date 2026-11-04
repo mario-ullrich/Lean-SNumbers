@@ -75,23 +75,22 @@ tend to `0`.
   from the closed unit ball.
 * `SNumbers.PiLpCoordinates`: the coordinate projection/embedding
   contractions `projFin` / `padFin` between `ℓ^p_n` and `ℓ^p_m`.
-* `SNumbers.Approximation`: the approximation numbers `aₙ`, proved to form a
-  strict s-number sequence (S1)–(S5)+(S5') that is additive and multiplicative,
-  and to be the *largest* s-number sequence (`sₙ(S) ≤ aₙ(S)`).
+* `SNumbers.Approximation`: the approximation numbers `aₙ`, additive and
+  multiplicative, over a complete field a strict s-number sequence
+  (S1)–(S5)+(S5'), and the *largest* s-number sequence (`sₙ(S) ≤ aₙ(S)`).
 * `SNumbers.Bernstein`, `SNumbers.Gelfand`, `SNumbers.Kolmogorov`,
   `SNumbers.Hilbert`: the further canonical examples `bₙ`, `cₙ`, `dₙ`, `hₙ`,
   one file each, all proved to form s-number sequences (Bernstein, Gelfand,
-  Kolmogorov strict). The Gelfand and Kolmogorov numbers are additive and
-  multiplicative, the Hilbert numbers additive. The Hilbert numbers are developed
-  over any `RCLike` field; their (S5) normalisation rests on the singular value
-  decomposition, formalised via `exists_l2_section` and
+  Kolmogorov strict; Kolmogorov over a complete field). The Gelfand and
+  Kolmogorov numbers are additive and multiplicative, the Hilbert numbers
+  additive. The Hilbert numbers are developed over any `RCLike` field; their
+  (S5) normalisation comes from Riesz's lemma through `exists_l2_section` and
   `approximationNumber_id_euclidean`.
-* `SNumbers.KolmogorovLifting`: an alternative development of the
-  Kolmogorov numbers via Pietsch's identity `d_n S = a_n(S ∘ Q_X)`,
-  where `Q_X : ℓ¹(B_X) →L[𝕜] X` is the canonical summation surjection.
-  Many axioms become one-liners over `a_n`, but the construction needs
-  `[CompleteSpace X]` (an infinite series in `X`), so it is restricted to
-  Banach spaces. Lives in the sub-namespace `SNumbers.Lifting`.
+* `SNumbers.KolmogorovLifting`: a second development of the Kolmogorov numbers
+  via Pietsch's identity `d_n S = a_n(S ∘ Q_X)`, where `Q_X : ℓ¹(B_X) →L[𝕜] X`
+  is the summation map. Many axioms become one-liners over `a_n`, but the
+  construction needs `[CompleteSpace X]` (an infinite series in `X`), so it is
+  restricted to Banach spaces. Lives in the sub-namespace `SNumbers.Lifting`.
 * `SNumbers.GelfandEmbedding`: the dual counterpart, Pietsch's embedding identity
   `cₙ(S) = aₙ(J_Y ∘ S)` with the canonical metric injection
   `J_Y : Y →L[𝕜] ℓ_∞(B_{Y*})`, valid between arbitrary normed spaces over `ℝ` or `ℂ`

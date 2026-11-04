@@ -741,8 +741,8 @@ end Pietsch
 
 /-! ## Notes on packaging
 
-The `Family 𝕜` type in `SNumbers.Basic` quantifies over all Banach
-spaces `X` without a `[CompleteSpace X]` hypothesis. Our `Q`-based
+The `Family 𝕜` type in `SNumbers.Basic` quantifies over all normed
+spaces `X`, without a `[CompleteSpace X]` hypothesis. Our `Q`-based
 definition needs `[CompleteSpace X]`, so `Lifting.kolmogorovNumber` is
 **not** a `Family 𝕜`: it is only defined for complete `X`. The main
 file `SNumbers.Kolmogorov` (the inf/sup definition) avoids the

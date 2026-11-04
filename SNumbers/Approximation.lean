@@ -17,12 +17,12 @@ They are defined as
 
 `a_n S = inf { ‖S - L‖ : L : X →L[𝕜] Y, rank L ≤ n }`.
 
-In this file we prove that the approximation numbers satisfy all five
-Pietsch axioms (S1)–(S5). In fact we prove the stronger normalisation
-(S5'), `a_n (id_X) = 1` for every Banach space `X` with `dim X > n`,
-via Riesz's lemma; (S5) on `ℓ₂^{n+1}` is the corresponding specialisation.
-The argument requires `[CompleteSpace 𝕜]` (so that finite-dimensional
-subspaces are closed) but is otherwise elementary.
+In this file we prove that the approximation numbers are additive and
+multiplicative over every non-trivially normed field, and that over a complete
+field they satisfy all five Pietsch axioms (S1)–(S5) and the stronger
+normalisation (S5'), `a_n (id_X) = 1` for every normed space `X` with
+`dim X > n`, via Riesz's lemma; (S5) on `ℓ₂^{n+1}` is the corresponding
+specialisation. Completeness of `𝕜` makes finite-dimensional subspaces closed.
 
 We also prove here that the approximation numbers are the **largest**
 s-number sequence (`sn_le_approximationNumber` : `sₙ(S) ≤ aₙ(S)` for every
@@ -302,8 +302,7 @@ theorem sn_le_approximationNumber
 
 /-! ### (S5') Strict normalisation `a_n (id_X) = 1` whenever `dim X > n`
 
-We prove the stronger form (S5') directly via Riesz's lemma, avoiding both
-SVD and Auerbach. The classical (S5) on `EuclideanSpace 𝕜 (Fin (n + 1))`
+We prove the stronger form (S5') directly via Riesz's lemma. The classical (S5) on `EuclideanSpace 𝕜 (Fin (n + 1))`
 follows as a one-line specialisation.
 
 Key idea:
@@ -390,7 +389,8 @@ statements. -/
 noncomputable def approxFamily : Family 𝕜 :=
   fun {_X _Y} _ _ _ _ S n => approximationNumber S n
 
-/-- The approximation numbers form an s-number sequence in the sense of Pietsch. -/
+/-- Over a complete field, the approximation numbers form an s-number sequence in
+the sense of Pietsch; (S5) comes from the strict normalisation. -/
 theorem isSNumberSequence_approximationNumber :
     IsSNumberSequence (𝕜 := 𝕜) approxFamily where
   norm_at_zero := fun S => approximationNumber_zero_eq_norm S
@@ -401,9 +401,9 @@ theorem isSNumberSequence_approximationNumber :
   vanishes_on_low_rank := fun _ _ h => approximationNumber_eq_zero_of_rank_le h
   normalised_at_id := fun n => approximationNumber_id_euclidean n
 
-/-- Approximation numbers form a *strict* s-number sequence: in addition to
-(S1)–(S5) they satisfy (S5'), the strong normalisation `a_n (id_X) = 1` for
-every Banach space `X` with `dim X > n`. -/
+/-- Over a complete field, approximation numbers form a *strict* s-number
+sequence: in addition to (S1)–(S5) they satisfy (S5'), the strong
+normalisation `a_n (id_X) = 1` for every normed space `X` with `dim X > n`. -/
 theorem isStrictSNumberSequence_approximationNumber :
     IsStrictSNumberSequence (𝕜 := 𝕜) approxFamily where
   toIsSNumberSequence := isSNumberSequence_approximationNumber

@@ -13,10 +13,10 @@ public import Mathlib.LinearAlgebra.Dimension.LinearMap
 # s-Numbers: rank definition and the Pietsch axioms
 
 An s-number sequence assigns to every bounded linear operator
-`S : X →L[𝕜] Y` between (real or complex) Banach spaces a sequence
-`(s_n S)_{n ∈ ℕ}` of non-negative reals satisfying:
+`S : X →L[𝕜] Y` between normed spaces over a non-trivially normed field `𝕜` a
+sequence `(s_n S)_{n ∈ ℕ}` of non-negative reals satisfying:
 
-* (S1) `0 ≤ s (n+1) S ≤ s n S` and `s 0 S = ‖S‖`,
+* (S1) `s 0 S = ‖S‖` (S1a), `s (n+1) S ≤ s n S` (S1b) and `0 ≤ s n S` (S1c),
 * (S2) `s n (S + T) ≤ s n S + ‖T‖`,
 * (S3) `s n (B ∘ S ∘ A) ≤ ‖B‖ * s n S * ‖A‖`,
 * (S4) `s n S = 0` whenever `rank S ≤ n`,
@@ -254,8 +254,8 @@ lemma IsSNumberSequence.isPseudoSNumberSequence {s : Family 𝕜} (h : IsSNumber
 /-! ### Strict s-number sequences
 
 The structure `IsStrictSNumberSequence` packages an `IsSNumberSequence` together
-with the (S5') strengthening above. It is independent of the standard axioms
-(S1)–(S5): the latter form the classical Pietsch theory by themselves. -/
+with the (S5') strengthening above; (S5') contains (S5) as the case
+`X = ℓ₂^{n+1}`. -/
 
 /-- A **strict s-number sequence**: an s-number sequence satisfying the
 stronger normalisation (S5') `s n (id_X) = 1` for every `X` with `dim X > n`,

@@ -28,9 +28,11 @@ operators.
 ## Main results
 
 * `SVD.IsCompactOperator.norm_isSingularValue`: every
-  compact operator attains its operator norm as a singular value.
+  compact operator between nonzero Hilbert spaces attains its operator norm as
+  a singular value.
 * `SVD.IsCompactOperator.SVD`: the singular value
-  decomposition / Schmidt representation `S x = Σ aₖ ⟨uₖ,x⟩ vₖ`. Needs the
+  decomposition / Schmidt representation `S x = Σ σₖ ⟨uₖ,x⟩ vₖ`, with
+  `σₖ = aₖ(S)` by `svd_sigma_eq_approx`. Needs the
   *infinite* iteration plus the convergence facts `σₖ → 0`, `HasSum`.
 * `SVD.IsCompactOperator.truncation_residual_eq_approxNumber`: Eckart–Young
   `‖S - Sₙ‖ = aₙ(S)`, identifying singular values with approximation
@@ -259,7 +261,7 @@ private lemma tendsto_of_inner_tendsto_one {y : ℕ → H₁} {u : H₁}
   rw [Real.sqrt_zero] at hsqrt
   exact hsqrt.congr fun n => Real.sqrt_sq (norm_nonneg _)
 
-/-- Every compact operator between Hilbert spaces
+/-- Every compact operator between nonzero Hilbert spaces
 attains its norm as a singular value: there exist unit vectors `u`, `v`
 with `S u = ‖S‖ • v` and `S* v = ‖S‖ • u`.
 
@@ -768,8 +770,9 @@ Schmidt expansion
 
   `S x = Σ σₖ ⟨uₖ, x⟩ vₖ`,
 
-with orthonormal sequences `(uₖ) ⊆ H₁`, `(vₖ) ⊆ H₂` and singular values
-`σ₀ ≥ σ₁ ≥ ⋯ → 0`.
+with sequences `(uₖ) ⊆ H₁`, `(vₖ) ⊆ H₂` that are orthonormal after their zero
+terms are removed (`OrthonormalOrZero`), nonzero wherever `σₖ ≠ 0`, and singular
+values `σ₀ ≥ σ₁ ≥ ⋯ → 0`.
 
 **Proof outline** (by iterating `norm_isSingularValue`):
 

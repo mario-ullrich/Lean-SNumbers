@@ -77,7 +77,7 @@ def hilbertSet (S : X →L[𝕜] Y) (n : ℕ) : Set ℝ :=
       r = approximationNumber (B.comp (S.comp A)) n / (‖B‖ * ‖A‖)}
 
 /-- The `n`-th **Hilbert number** of a continuous linear map between
-`𝕜`-Banach spaces (`𝕜 = ℝ` or `ℂ`).
+normed `𝕜`-spaces (`𝕜 = ℝ` or `ℂ`).
 
 `h_n S = sup { a_n (B ∘ S ∘ A) / (‖B‖ * ‖A‖) :
                   A : ℓ₂ →L X, B : Y →L ℓ₂, A ≠ 0, B ≠ 0 }`. -/

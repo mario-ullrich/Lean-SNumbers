@@ -62,12 +62,12 @@ transported to a ball of radius `δ`, so a vector `u` with `‖u‖ ≤ δ` must
 written as `u = c • w` with `‖w‖ ≤ 1` and `‖c‖` close to `δ`. Norm values are
 dense in `ℝ`, `ℂ` and every `RCLike` field, and discrete in `ℚ_p`.
 
-The remaining axiom (S1a) `e_0 S = ‖S‖` is not formalised: it holds over `ℝ`
-and `ℂ`, is false in general, and only `e_n S ≤ ‖S‖` is proved below, which is
-all the corollaries need. Over `ℝ` or `ℂ` it follows from the symmetry of
-`S(B_X)`, as `2‖Sx‖ = ‖(Sx - y) - (-Sx - y)‖ ≤ 2ε`, and that last step divides
-by `‖(2 : 𝕜)‖`, which need not be `2`. Without dense norm values the statement
-itself fails: over `ℚ_p` take `X = ℚ_p²` with
+The remaining axiom (S1a) `e_0 S = ‖S‖` holds over `ℝ` and `ℂ`
+(`entropyNumber_zero_eq_norm` in `SNumbers.EntropyBounds`) and is false in
+general; this file proves `e_n S ≤ ‖S‖`. Over `ℝ` or `ℂ` the equality follows
+from the symmetry of `S(B_X)`, as `2‖Sx‖ = ‖(Sx - y) - (-Sx - y)‖ ≤ 2ε`, and
+that last step divides by `‖(2 : 𝕜)‖`, which need not be `2`. Without dense
+norm values the statement itself fails: over `ℚ_p` take `X = ℚ_p²` with
 `‖(a, b)‖ = max(|a|, p^{1/2}·|b|)` and `S (a, b) = b`; then `‖S‖ = p^{-1/2}`,
 while `S(B_X) = p·ℤ_p` is a single ball of radius `p^{-1}`, so
 `e_0 S ≤ p^{-1} < ‖S‖`.

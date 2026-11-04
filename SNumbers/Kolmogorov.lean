@@ -32,23 +32,24 @@ Over other fields the two forms can differ (on `ℚ₂` with the norm `(3/2)|x|�
 has norm `1`, but every point of the closed unit ball has norm at most `3/4`); the quotient
 form is the one that satisfies the s-number axioms in general.
 
-The development requires `[NontriviallyNormedField 𝕜]` throughout, plus
-`[CompleteSpace 𝕜]` for (S5') (Riesz needs finite-dim subspaces of a
-complete-field normed space to be closed). It does **not** require
+Additivity and multiplicativity hold over every `[NontriviallyNormedField 𝕜]`;
+the s-number axioms and (S5') add `[CompleteSpace 𝕜]`, because (S5) is
+derived from (S5') and Riesz needs finite-dim subspaces of a complete-field
+normed space to be closed. The development does **not** require
 `[DenselyNormedField 𝕜]` (the quotient form `‖[y]‖_{Y/⊥} = ‖y‖` for
 `V = ⊥` avoids the density-of-norm scaling) and **not**
 `[CompleteSpace X]`, so the Kolmogorov numbers here are defined for every
 normed space `X`.
 
-## Alternative: Pietsch's lifting identity
+## Pietsch's lifting identity
 
-The companion file `SNumbers.KolmogorovLifting` gives an alternative
+The companion file `SNumbers.KolmogorovLifting` gives a second
 development via Pietsch's identity `d_n S = a_n(S ∘ Q_X)`, where
-`Q_X : ℓ¹(B_X) →L[𝕜] X` is the canonical summation surjection. That
-development is shorter (many axioms become one-liners over `a_n`) but
-requires `[CompleteSpace X]` because `Q_X` is an infinite series in `X`,
-and is therefore restricted to **Banach spaces**. The two definitions
-agree on Banach spaces.
+`Q_X : ℓ¹(B_X) →L[𝕜] X` is the summation map. There many axioms become
+one-liners over `a_n`, but `Q_X` is an infinite series in `X`, so that
+development needs `[CompleteSpace X]` and is restricted to **Banach
+spaces**. The two definitions agree on Banach spaces over a complete densely
+normed field.
 
 ## Main results
 

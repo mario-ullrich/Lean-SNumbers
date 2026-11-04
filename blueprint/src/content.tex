@@ -5,15 +5,16 @@
 
 Throughout the blueprint, $\mathbb{K}$ denotes a non-trivially normed
 field (in practice $\mathbb{R}$ or $\mathbb{C}$), and $X, Y, Z, W$ are
-Banach spaces over $\mathbb{K}$. We write $\mathcal{L}(X, Y)$ for the
+normed spaces over $\mathbb{K}$; a statement that needs completeness of
+the field or of a space says so. We write $\mathcal{L}(X, Y)$ for the
 space of bounded linear operators $X \to Y$ with the operator norm, and
 $\mathbb{N}_0 = \{0, 1, 2, \dots\}$; all sequences are indexed starting
 from $0$.
 
 Each statement is accompanied by the name of the Lean declaration that
-formalises it. Every statement and every proof here is formalised: the
-project compiles without \texttt{sorry}, so each result is verified by the
-Lean kernel.
+formalises it. Every numbered statement and every proof here is
+formalised: the project compiles without \texttt{sorry}, so each result is
+verified by the Lean kernel. The few remarks without a Lean name say so.
 
 \begin{definition}[Rank of a continuous linear map]
 \label{def:rank}
@@ -40,7 +41,7 @@ A family
 s \;=\; (s_n)_{n \in \mathbb{N}_0}, \qquad
 s_n : \mathcal{L}(X, Y) \longrightarrow [0, \infty),
 \]
-defined for all pairs of Banach spaces $(X, Y)$ over $\mathbb{K}$ is called an
+defined for all pairs of normed spaces $(X, Y)$ over $\mathbb{K}$ is called an
 \emph{\textup{s}-number sequence} if:
 \begin{description}
   \item[(S1)]\label{ax:S1} $\|S\| = s_0(S) \ge s_1(S) \ge \dots \ge 0$
@@ -61,7 +62,7 @@ defined for all pairs of Banach spaces $(X, Y)$ over $\mathbb{K}$ is called an
 An s-number sequence is \emph{strict} if it additionally satisfies the
 strengthening
 \begin{description}
-  \item[(S5$'$)] $s_n(\mathrm{id}_X) = 1$ for every Banach space $X$ with
+  \item[(S5$'$)] $s_n(\mathrm{id}_X) = 1$ for every normed space $X$ with
         $\dim X > n$, not merely on $X = \ell_2^{n+1}$.
 \end{description}
 \end{definition}
@@ -75,7 +76,7 @@ Two further classical strengthenings concern the axioms (S2) and (S3); see
 \leanok
 \uses{def:s-number-sequence}
 A family $s = (s_n)_{n \in \mathbb{N}_0}$ as in
-Definition~\ref{def:s-number-sequence} is \emph{additive} if for all Banach
+Definition~\ref{def:s-number-sequence} is \emph{additive} if for all normed
 spaces $X, Y$, all $S, T \in \mathcal{L}(X, Y)$ and all
 $n, m \in \mathbb{N}_0$,
 \[
@@ -90,7 +91,7 @@ $n, m \in \mathbb{N}_0$,
 \uses{def:s-number-sequence}
 A family $s = (s_n)_{n \in \mathbb{N}_0}$ as in
 Definition~\ref{def:s-number-sequence} is \emph{multiplicative} if for all
-Banach spaces $X, Y, Z$, all $T \in \mathcal{L}(X, Y)$,
+normed spaces $X, Y, Z$, all $T \in \mathcal{L}(X, Y)$,
 $S \in \mathcal{L}(Y, Z)$ and all $n, m \in \mathbb{N}_0$,
 \[
   s_{n+m}(S T) \le s_n(S) \, s_m(T).
@@ -163,12 +164,8 @@ a_n(S) := \inf \bigl\{ \|S - A\| : A \in \mathcal{L}(X, Y),
 \lean{SNumbers.isStrictSNumberSequence_approximationNumber, SNumbers.additive_approxFamily, SNumbers.multiplicative_approxFamily}
 \leanok
 \uses{def:strict-s-number-sequence, def:additive-sequence, def:multiplicative-sequence, def:approximation-number}
-Let $X, Y, Z$ be Banach spaces over $\mathbb{K}$. Then the approximation
-numbers $a = (a_n)_n$ form an s-number sequence that is \emph{additive} and
-\emph{multiplicative}, and a \emph{strict} one if $\mathbb{K}$ is complete:
-they satisfy the axioms (S1)--(S5), the strengthening (S5$'$) for complete
-$\mathbb{K}$, and for all
-$n, m \in \mathbb{N}_0$,
+The approximation numbers $a = (a_n)_n$ are \emph{additive} and
+\emph{multiplicative}: for all $n, m \in \mathbb{N}_0$,
 \[
   a_{n+m}(S + T) \le a_n(S) + a_m(T)
   \quad \text{for all } S, T \in \mathcal{L}(X, Y),
@@ -177,6 +174,8 @@ $n, m \in \mathbb{N}_0$,
   a_{n+m}(R T) \le a_n(R) \, a_m(T)
   \quad \text{for all } T \in \mathcal{L}(X, Y), \ R \in \mathcal{L}(Y, Z).
 \]
+If $\mathbb{K}$ is complete, they form a \emph{strict} s-number sequence:
+they satisfy (S1)--(S5) and the strengthening (S5$'$).
 \end{theorem}
 \begin{proof}
 \leanok
@@ -200,8 +199,7 @@ lemma provides, for every $r < 1$, a vector $x_0 \ne 0$ with
 $\|x_0 - L x_0\| \ge r \|x_0\|$, so $\|\mathrm{id} - L\| \ge r$; letting
 $r \to 1$ and combining with $a_n(\mathrm{id}) \le \|\mathrm{id}\| = 1$
 gives $a_n(\mathrm{id}_X) = 1$. The classical (S5) on $\ell_2^{n+1}$ is the
-special case $X = \ell_2^{n+1}$. The argument needs neither the SVD nor
-Auerbach's lemma.
+special case $X = \ell_2^{n+1}$.
 \end{proof}
 
 \section{Bernstein numbers $b_n$}
@@ -367,10 +365,6 @@ $\operatorname{codim} M \le n < \dim X$ forces $M \neq \{0\}$. Formalised
 in \texttt{Gelfand.lean}.
 \end{proof}
 
-The argument needs only a non-trivially normed scalar field~$\mathbb{K}$;
-unlike its Kolmogorov dual (Theorem~\ref{thm:kolmogorov-is-snumber}) it
-requires neither completeness of $\mathbb{K}$ nor Riesz's lemma.
-
 \section{Kolmogorov numbers $d_n$}
 \label{sec:kol}
 
@@ -399,11 +393,8 @@ every point of the closed unit ball has norm at most $\tfrac34$.
 \lean{SNumbers.isStrictSNumberSequence_kolmogorovNumber, SNumbers.additive_kolmogorovNumber, SNumbers.multiplicative_kolmogorovNumber}
 \leanok
 \uses{def:strict-s-number-sequence, def:additive-sequence, def:multiplicative-sequence, def:kolmogorov-number}
-Let $\mathbb{K}$ be a non-trivially normed field and $X, Y, Z$ normed spaces
-over $\mathbb{K}$. Then the Kolmogorov numbers $d = (d_n)_n$ form an
-s-number sequence that is \emph{additive} and \emph{multiplicative}, and a
-\emph{strict} one if $\mathbb{K}$ is complete: they satisfy (S1)--(S5), the
-strengthening (S5$'$) for complete $\mathbb{K}$, and for all $n, m \in \mathbb{N}_0$,
+The Kolmogorov numbers $d = (d_n)_n$ are \emph{additive} and
+\emph{multiplicative}: for all $n, m \in \mathbb{N}_0$,
 \[
   d_{n+m}(S + T) \le d_n(S) + d_m(T)
   \quad \text{for all } S, T \in \mathcal{L}(X, Y),
@@ -412,6 +403,8 @@ strengthening (S5$'$) for complete $\mathbb{K}$, and for all $n, m \in \mathbb{N
   d_{n+m}(R T) \le d_n(R) \, d_m(T)
   \quad \text{for all } T \in \mathcal{L}(X, Y), \ R \in \mathcal{L}(Y, Z).
 \]
+If $\mathbb{K}$ is complete, they form a \emph{strict} s-number sequence:
+they satisfy (S1)--(S5) and the strengthening (S5$'$).
 \end{theorem}
 \begin{proof}
 \leanok
@@ -433,65 +426,55 @@ index $0$; for (S4) take $V = \operatorname{range} S$. For (S5$'$), given a
 subspace $V$ of dimension $\le n < \dim X$, its closure is proper and
 Riesz's lemma produces, for every $r < 1$, a vector $x \ne 0$ with
 $\operatorname{dist}(x, V) \ge r \|x\|$, so $\|\pi_V\| = 1$ and
-$d_n(\mathrm{id}_X) = 1$.
+$d_n(\mathrm{id}_X) = 1$. Riesz's lemma needs the closed finite-dimensional
+subspaces that a complete $\mathbb{K}$ provides.
 \end{proof}
 
-The (S5$'$) step additionally needs $\mathbb{K}$ \emph{complete} (to close
-finite-dimensional subspaces via Riesz's lemma); it requires neither a
-densely normed $\mathbb{K}$ nor completeness of $X$.
-
-\subsection{Alternative: Pietsch's lifting identity}
+\subsection{Pietsch's lifting identity}
 \label{subsec:kol-lifting}
 
-A second formalization of the Kolmogorov numbers, restricted to the
-Banach-space setting, lives in \texttt{KolmogorovLifting.lean}. It uses
-Pietsch's identity
+For a Banach space $X$ let $Q_X : \ell^1(B_X) \to X$ be the summation map
+on the $\ell^1$ space indexed by the closed unit ball $B_X$,
 \[
-  d_n(S) = a_n(S \circ Q_X),
+  Q_X(\alpha) := \sum_{x \in B_X} \alpha(x) \cdot x .
 \]
-where $a_n$ is the approximation number and
-$Q_X : \ell^1(B_X) \twoheadrightarrow X$ is the canonical summation
-surjection from the $\ell^1$ space indexed by the closed unit ball
-$B_X$, given by
-\[
-  Q_X(\alpha) := \sum_{x \in B_X} \alpha(x) \cdot x.
-\]
+The numbers $d^Q_n(S) := a_n(S \circ Q_X)$ give a second formalisation of
+the Kolmogorov numbers, in \texttt{KolmogorovLifting.lean}. They are
+defined only for operators on Banach spaces, so they are no s-number
+sequence in the sense of Definition~\ref{def:s-number-sequence}; on Banach
+spaces they satisfy the axioms one by one, and Pietsch's identity
+(Theorem~\ref{thm:pietsch-identity}) shows $d^Q_n = d_n$.
 
 \begin{theorem}
 \label{thm:kolmogorov-lifting}
-\lean{SNumbers.Lifting.kolmogorovNumber_strict,
-      SNumbers.Lifting.kolmogorovNumber_comp_comp_le}
+\lean{SNumbers.Lifting.kolmogorovNumber_zero_eq_norm,
+      SNumbers.Lifting.kolmogorovNumber_antitone,
+      SNumbers.Lifting.kolmogorovNumber_add_le,
+      SNumbers.Lifting.kolmogorovNumber_comp_comp_le,
+      SNumbers.Lifting.kolmogorovNumber_eq_zero_of_rank_le,
+      SNumbers.Lifting.kolmogorovNumber_strict}
 \leanok
-\uses{def:approximation-number, def:kolmogorov-number}
-For every Banach space $X$ and every $S \in \mathcal{L}(X, Y)$,
-$d_n(S) = a_n(S \circ Q_X)$, and $d = (d_n)_n$ so defined is a \emph{strict}
-s-number sequence: it satisfies (S1)--(S5) and (S5$'$).
+\uses{def:strict-s-number-sequence, def:approximation-number}
+Let $\mathbb{K}$ be a complete densely normed field. For operators whose
+domains are Banach spaces, $d^Q$ satisfies (S1)--(S4), and
+$d^Q_n(\mathrm{id}_X) = 1$ for every Banach space $X$ with $\dim X > n$.
 \end{theorem}
 \begin{proof}
 \leanok
 \uses{thm:approx-is-snumber}
-In this variant $d_n(S)$ is \emph{defined} as $a_n(S \circ Q_X)$, so each
-axiom reduces to the corresponding fact for the approximation numbers
-(Theorem~\ref{thm:approx-is-snumber}). Only the ideal property (S3) needs
-an extra construction: it factors as
+Each axiom except the ideal property reduces to the corresponding fact for
+the approximation numbers (Theorem~\ref{thm:approx-is-snumber}); the value
+$d^Q_0(S) = \|S \circ Q_X\| = \|S\|$ uses that every $x \in B_X$ is
+$Q_X(\delta_x)$ and that the norm values of $\mathbb{K}$ are dense. The
+ideal property (S3) factors
 $(B \circ S \circ A) \circ Q_W = B \circ (S \circ Q_X) \circ T$
 through a lift $T : \ell^1(B_W) \to \ell^1(B_X)$ that sends the basis
 vector $\delta_w$ to $c \cdot \delta_{c^{-1} A w}$ for a scalar $c$ with
 $\|A\| < |c|$, so that $\|T\| \le |c|$; letting $|c| \searrow \|A\|$,
 using that the norm values of $\mathbb{K}$ are dense, yields the bound
-$\|B\| \, d_n(S) \, \|A\|$. The identification of this $d_n$ with the
-canonical Kolmogorov number of Definition~\ref{def:kolmogorov-number} is
-Pietsch's identity (Theorem~\ref{thm:pietsch-identity}).
+$\|B\| \, d^Q_n(S) \, \|A\|$. Nonnegativity, monotonicity, (S2) and (S4)
+hold over every non-trivially normed field.
 \end{proof}
-
-The lifting development assumes that $\mathbb{K}$ is a densely normed field
-(for the rescaling $|c| \searrow \|A\|$ in the ideal property (S3)) and that
-the source spaces $X$, $W$ are complete
-(so that $Q_X(\alpha)$ converges as a series in $X$), in addition to
-completeness of $\mathbb{K}$ for (S5$'$) and for Pietsch's identity. On
-Banach spaces over a complete densely normed field the two
-formalisations agree, by Pietsch's identity
-(Theorem~\ref{thm:pietsch-identity}).
 
 \begin{theorem}[Pietsch's identity]
 \label{thm:pietsch-identity}
@@ -507,7 +490,6 @@ $\mathbb{Q}$ is dense in $\mathbb{R}$, while $a_1(Q_X) = 1$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:kolmogorov-lifting}
 The inequality $d_n(S) \le a_n(S \circ Q_X)$: for a rank-$\le n$ approximant
 $L$ of $S \circ Q_X$, take $V := \operatorname{range} L$; since every unit
 vector $x$ is $Q_X(\delta_x)$ and $\pi_V \circ L = 0$, one gets
@@ -522,10 +504,10 @@ finite-dimensional $V$), so that $\|S \circ Q_X - L\| \le \|\pi_V \circ S\| +
 \section{Hilbert numbers $h_n$}
 \label{sec:hil}
 
-For the Hilbert numbers we write $L_2 := \ell_2(\mathbb{N}; \mathbb{K})$ for
-the Hilbert space of square-summable sequences over the scalar field
-$\mathbb{K}$ of $X$ and $Y$; for complex Banach spaces this is the complex
-$\ell_2$.
+For the Hilbert numbers, and for everything built on them, the scalar field
+is $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, and
+$L_2 := \ell_2(\mathbb{N}; \mathbb{K})$ is the Hilbert space of
+square-summable sequences over it.
 
 \begin{definition}[Hilbert number]
 \label{def:hilbert-number}
@@ -545,14 +527,12 @@ h_n(S) := \sup \biggl\{ \frac{a_n(B \, S \, A)}{\|B\| \, \|A\|} :
 \lean{SNumbers.isSNumberSequence_hilbertNumber, SNumbers.additive_hilbertNumber}
 \leanok
 \uses{def:s-number-sequence, def:additive-sequence, def:approximation-number, def:hilbert-number}
-Let $X, Y$ be Banach spaces. Then the Hilbert numbers $h = (h_n)_n$ form an
-s-number sequence that is \emph{additive}: they satisfy the axioms
-(S1)--(S5), and for all $S, T \in \mathcal{L}(X, Y)$ and all
-$n, m \in \mathbb{N}_0$,
+The Hilbert numbers $h = (h_n)_n$ form an s-number sequence that is
+\emph{additive}: they satisfy the axioms (S1)--(S5), and for all
+$S, T \in \mathcal{L}(X, Y)$ and all $n, m \in \mathbb{N}_0$,
 \[
   h_{n+m}(S + T) \le h_n(S) + h_m(T).
 \]
-The sequence $h$ is not strict: (S5$'$) fails in general.
 \end{proposition}
 \begin{proof}
 \leanok
@@ -575,10 +555,14 @@ $\ell_2^{n+1}$ and $L_2$.
 
 For multiplicativity the same argument would need a factorisation of $S T$
 through $L_2$ between $S$ and $T$; the admissible $A$ and $B$ act only at its
-two ends.
+two ends. The Hilbert numbers are also not strict: on $\ell_1^m$ they decay
+like $(n+1)^{-1/2}$ (a remark, not formalised here).
 
 \chapter{The smallest and the largest s-numbers}
 \label{ch:sandwich}
+
+Throughout this chapter $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$, as for
+the Hilbert numbers.
 
 \begin{theorem}
 \label{thm:all-eq-on-hilbert}
@@ -639,8 +623,7 @@ underlying the Hilbert-space uniqueness theorem.
 \label{thm:auerbach}
 \lean{exists_isAuerbachBasis}
 \leanok
-Every finite-dimensional normed space over $\mathbb{R}$ of positive
-dimension admits a basis $(e_i)$ with $\|e_i\| = 1$ whose dual coordinate
+Every finite-dimensional normed space over $\mathbb{R}$ admits a basis $(e_i)$ with $\|e_i\| = 1$ whose dual coordinate
 functionals also satisfy $\|e_i^*\| = 1$.
 \end{theorem}
 \begin{proof}
@@ -677,7 +660,9 @@ operator-norm limit of a sequence of finite-rank operators.
 \begin{proposition}
 \label{prop:approximable-closure}
 \lean{SVD.isApproximable_iff_existsLimit,
-      SVD.isClosed_isApproximable}
+      SVD.isClosed_isApproximable,
+      SVD.IsApproximable.add, SVD.IsApproximable.smul,
+      SVD.IsApproximable.comp_comp, SVD.IsApproximable.of_rank_le}
 \leanok
 \uses{def:approximation-number, def:approximable}
 The approximable operators form a closed two-sided operator ideal: a
@@ -727,9 +712,9 @@ $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$.
 \label{thm:norm-singular-value}
 \lean{SVD.IsCompactOperator.norm_isSingularValue}
 \leanok
-Every compact $S \in \mathcal{L}(H_1, H_2)$ attains its operator norm as a
-singular value: there are unit vectors $u, v$ with $S u = \|S\| \, v$ and
-$S^* v = \|S\| \, u$.
+Let $H_1, H_2 \ne \{0\}$. Every compact $S \in \mathcal{L}(H_1, H_2)$
+attains its operator norm as a singular value: there are unit vectors
+$u, v$ with $S u = \|S\| \, v$ and $S^* v = \|S\| \, u$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -743,17 +728,19 @@ continuity $S u = y = \|S\| v$.
 
 \begin{theorem}[Schmidt representation]
 \label{thm:schmidt-representation}
-\lean{SVD.IsCompactOperator.SVD}
+\lean{SVD.IsCompactOperator.SVD, SVD.svd_sigma_eq_approx}
 \leanok
 \uses{def:approximation-number}
-For every compact $S \in \mathcal{L}(H_1, H_2)$ there exist
-orthonormal sequences $(u_k) \subseteq H_1$, $(v_k) \subseteq H_2$ such
+For every compact $S \in \mathcal{L}(H_1, H_2)$ there exist sequences
+$(u_k) \subseteq H_1$, $(v_k) \subseteq H_2$, each orthonormal after its
+zero terms are removed, with $u_k, v_k \ne 0$ whenever $a_k(S) > 0$, such
 that
 \[
   S x \;=\; \sum_{k} a_k(S) \, \langle u_k, x \rangle \, v_k
   \qquad \text{for every } x \in H_1.
 \]
-The singular values are exactly the approximation numbers $a_k(S)$.
+More precisely, every such expansion with nonincreasing nonnegative
+coefficients $\sigma_k$ has $\sigma_k = a_k(S)$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -773,8 +760,8 @@ the $n$-th residual has norm $\sigma_n$. Eckart--Young
 \lean{SVD.IsCompactOperator.truncation_residual_eq_approxNumber}
 \leanok
 \uses{def:approximation-number}
-For every approximable $S \in \mathcal{L}(H_1, H_2)$ and every
-$n \in \mathbb{N}_0$ there exists $L \in \mathcal{L}(H_1, H_2)$ with
+Let $H_1, H_2 \ne \{0\}$. For every compact $S \in \mathcal{L}(H_1, H_2)$
+and every $n \in \mathbb{N}_0$ there exists $L \in \mathcal{L}(H_1, H_2)$ with
 $\operatorname{rank}(L) \le n$ and $\|S - L\| = a_n(S)$.
 \end{theorem}
 \begin{proof}
@@ -793,8 +780,8 @@ is by definition the infimum of $\|S - L'\|$ over such $L'$.
 \lean{SVD.IsCompactOperator.diagonalFactorisation}
 \leanok
 \uses{def:approximation-number}
-For every compact $S \in \mathcal{L}(H_1, H_2)$ and every
-$n \in \mathbb{N}_0$ there exist contractions
+Let $H_1, H_2 \ne \{0\}$. For every compact $S \in \mathcal{L}(H_1, H_2)$
+and every $n \in \mathbb{N}_0$ there exist contractions
 $A \in \mathcal{L}(\ell_2^{n+1}, H_1)$ and
 $B \in \mathcal{L}(H_2, \ell_2^{n+1})$ such that, on every basis vector
 $e_k$ of $\ell_2^{n+1}$,
@@ -813,7 +800,7 @@ let $A \in \mathcal{L}(\ell_2^{n+1}, H_1)$ send the basis vector $e_k$ to the
 right singular vector $u_k$, and let $B \in \mathcal{L}(H_2, \ell_2^{n+1})$ send
 $y$ to $\sum_{k \le n} \langle v_k, y\rangle e_k$, i.e.\ project onto the span of
 the left singular vectors. Both are contractions because $(u_k)$ and $(v_k)$ are
-orthonormal. Then $S u_k = a_k(S)\, v_k$ gives
+orthonormal after their zero terms are removed. Then $S u_k = a_k(S)\, v_k$ gives
 $(B \circ S \circ A) e_k = a_k(S)\, e_k$ for $0 \le k \le n$.
 \end{proof}
 
@@ -928,8 +915,8 @@ $n \ge \dim H_1$ both sides vanish.
 Beyond the qualitative sandwich $h_n(S) \le s_n(S) \le a_n(S)$
 (Theorem~\ref{thm:sandwich}), one can compare the individual example
 sequences \emph{quantitatively}; see \cite{U24} for an overview. This chapter
-formalises two such comparisons for operators between Banach spaces over
-$\mathbb{K}$:
+formalises two such comparisons; throughout it,
+$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$:
 
 \begin{itemize}
   \item the \emph{forward} bound $a_n(S) \le (1+\sqrt{n})\min(c_n(S), d_n(S))$:
@@ -940,22 +927,13 @@ $\mathbb{K}$:
         $a_n(S) \le e\,(n+1)\, h_n(S)$: the maximal possible difference
         between the largest s-numbers, the approximation numbers, and the
         smallest ones, the Hilbert numbers, is a factor linear in $n$
-        \cite{U26}. Its consequence for two arbitrary s-number
-        sequences is Corollary~\ref{cor:all-snumbers-bound}, the conjecture of
-        Carl and Pietsch \cite{CP78}; specialising to the Gelfand, Kolmogorov
-        and Bernstein numbers gives Corollary~\ref{cor:mityagin-henkin}, the
-        conjecture of Mityagin and Henkin \cite{MH}, both up to the
-        constant $e$.
+        \cite{U26}.
 \end{itemize}
 
-Everything in this chapter is proved in \texttt{Inequalities.lean}
-and \texttt{MaxDifference.lean} (the bordered-determinant lemma, a pure matrix
-fact, in \texttt{Determinant.lean}). The two classical projection theorems
-that drive the forward bound (Garling--Gordon and Kadets--Snobar) are proved,
-for $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ at once, by the
-John's-ellipsoid development of Section~\ref{sec:john-ellipsoid}, whose
-analytic core is the John decomposition of identity
-(Theorem~\ref{thm:john-decomposition}).
+The two classical projection theorems that drive the forward bound
+(Garling--Gordon and Kadets--Snobar) follow from John's ellipsoid theorem
+(Section~\ref{sec:john-ellipsoid}), whose analytic core is the John
+decomposition of identity (Theorem~\ref{thm:john-decomposition}).
 
 \section{John's ellipsoid and the projection theorems}
 \label{sec:john-ellipsoid}
@@ -1173,8 +1151,8 @@ $\Delta_k(S) \le \|S\|^k$, via $\prod_i a_i(T) = |\det T|$
 \lean{SNumbers.prod_approximationNumber_eq_norm_det}
 \leanok
 \uses{def:approximation-number}
-For an endomorphism $T$ of a finite-dimensional inner-product space,
-$\prod_{k < \dim} a_k(T) = |\det T|$.
+For an endomorphism $T$ of a nonzero finite-dimensional inner-product
+space, $\prod_{k < \dim} a_k(T) = |\det T|$.
 \end{lemma}
 \begin{proof}
 \leanok
@@ -1307,8 +1285,8 @@ is a factor linear in $n$. This is the conjecture of Carl and Pietsch
 \label{cor:all-snumbers-bound}
 \lean{SNumbers.sn_le_e_mul_tn}
 \leanok
-For all s-number sequences $s, t$, every $S \in \mathcal{L}(X, Y)$ and every
-$n \in \mathbb{N}_0$,
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$. For all s-number sequences
+$s, t$, every $S \in \mathcal{L}(X, Y)$ and every $n \in \mathbb{N}_0$,
 \[
   s_n(S) \;\le\; e\,(n+1)\, t_n(S) .
 \]
@@ -1330,7 +1308,8 @@ conjecture} \cite{MH}, again up to the constant $e$.
 \lean{SNumbers.max_gelfandNumber_kolmogorovNumber_le_e_mul_bernsteinNumber}
 \leanok
 \uses{def:bernstein-number, def:gelfand-number, def:kolmogorov-number}
-For every $S \in \mathcal{L}(X, Y)$ and every $n \in \mathbb{N}_0$,
+Let $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$. For every
+$S \in \mathcal{L}(X, Y)$ and every $n \in \mathbb{N}_0$,
 \[
   \max\bigl(c_n(S), d_n(S)\bigr) \;\le\; e\,(n+1)\, b_n(S) .
 \]
@@ -1465,8 +1444,9 @@ $\le |\sigma_n|^{-1}$; then (S3) and the strict normalisation
 $1 = s_n(\mathrm{id}) \le |\sigma_n|^{-1} s_n(D_\sigma)$.
 \end{proof}
 
-The Hilbert numbers are not strict, and satisfy only
-$h_n(D_\sigma) \le |\sigma_n|$; equality can fail for $p \neq 2$.
+The Hilbert numbers satisfy only $h_n(D_\sigma) \le |\sigma_n|$
+(\texttt{hilbertNumber\_DiagCLM\_le}); equality can fail for $p \neq 2$ (a
+remark, not formalised here).
 
 \begin{theorem}[Mixed exponents $p < q$]
 \label{thm:diag-mixed}
@@ -1574,7 +1554,7 @@ and there are $2^{|J|}$ of them.
 \lean{SNumbers.sum_norm_sq_apply_single_le,
       SNumbers.sum_norm_sq_row_le}
 \leanok
-Let $H$ be a Hilbert space and $J$ a finite set of indices.
+Let $H$ be an inner-product space and $J$ a finite set of indices.
 \begin{enumerate}
   \item For every $B \in \mathcal{L}(\ell_\infty, H)$,
     $\displaystyle \sum_{j \in J} \|B e_j\|^2 \le \|B\|^2$.
@@ -1616,9 +1596,10 @@ Hilbert--Schmidt nor the nuclear norm has to be defined.
 \label{lem:bessel-rows}
 \lean{SVD.sum_norm_sq_apply_le_of_rows}
 \leanok
-Let $S \in \mathcal{L}(H_1, H_2)$ be described by \emph{rows} $w_j \in H_1$, in
-the sense that $\|S x\|^2 = \sum_j |\langle w_j, x\rangle|^2$ for all $x$, and
-suppose $\sum_{j \in J} \|w_j\|^2 \le c$ for every finite $J$. Then
+Let $S \in \mathcal{L}(H_1, H_2)$ be described by \emph{rows} $w_j \in H_1$,
+$j \in \mathbb{N}_0$, in the sense that
+$\|S x\|^2 = \sum_j |\langle w_j, x\rangle|^2$ for all $x$, and suppose
+$\sum_{j \in J} \|w_j\|^2 \le c$ for every finite $J \subseteq \mathbb{N}_0$. Then
 $\sum_{k \in s} \|S u_k\|^2 \le c$ for every finite $s$ and every family
 $(u_k)$ of pairwise orthogonal vectors of norm $1$ or $0$.
 \end{lemma}
@@ -1644,7 +1625,7 @@ $T_2 \in \mathcal{L}(H_2, H_3)$, and let $a, b \ge 0$ be such that
 for all finite $s$ and all orthonormal(-or-zero) families $(u_k)$ in $H_1$ and
 $(v_k)$ in $H_3$. Then
 \[
-  (n+1)\, a_n(T) \;\le\; \sum_{k=0}^{n} \sigma_k(T) \;\le\; b\,a
+  (n+1)\, a_n(T) \;\le\; b\,a
   \qquad (n \in \mathbb{N}_0).
 \]
 \end{theorem}
@@ -1835,7 +1816,8 @@ and letting the slack tend to $0$ yields $\|T\| \le \|T \circ Q\|$.
 \lean{SNumbers.Injective, SNumbers.Surjective}
 \leanok
 \uses{def:s-number-sequence, def:metric-injection, def:metric-surjection}
-An s-number sequence $s$ is \emph{injective} if post-composition with any
+A family $s$ as in Definition~\ref{def:s-number-sequence} is
+\emph{injective} if post-composition with any
 metric injection leaves it unchanged, $s_n(J \circ S) = s_n(S)$; it is
 \emph{surjective} if pre-composition with any metric surjection leaves it
 unchanged, $s_n(S \circ Q) = s_n(S)$.
@@ -1863,8 +1845,8 @@ term by term, so the Gelfand numbers agree.
 \lean{SNumbers.surjective_kolmogorovNumber}
 \leanok
 \uses{def:kolmogorov-number, def:injective-surjective}
-The Kolmogorov numbers $d_n$ form a surjective s-number sequence:
-$d_n(S \circ Q) = d_n(S)$ for every metric surjection $Q$.
+The Kolmogorov numbers are surjective: $d_n(S \circ Q) = d_n(S)$ for every
+metric surjection $Q$.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -1876,8 +1858,9 @@ by Lemma~\ref{lem:metric-norm-comp}. The two infimum sets coincide term by
 term, so the Kolmogorov numbers agree.
 \end{proof}
 
-The Kolmogorov numbers are the approximation numbers after the metric surjection
-$Q_X : \ell_1(B_X) \to X$ (Theorem~\ref{thm:pietsch-identity}). Dually, the Gelfand
+On Banach spaces over a complete densely normed field, the Kolmogorov numbers are the
+approximation numbers after the summation map $Q_X : \ell_1(B_X) \to X$
+(Theorem~\ref{thm:pietsch-identity}). Dually, the Gelfand
 numbers are the approximation numbers after a metric injection of the codomain. Let
 $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and let
 $J_Y : Y \to \ell_\infty(B_{Y^*})$, $(J_Y y)(\varphi) = \varphi(y)$, be the canonical
@@ -2060,7 +2043,8 @@ Theorems~\ref{thm:entropy-additive} and~\ref{thm:entropy-multiplicative}.
 The rank axiom (S4) fails (Theorem~\ref{thm:entropy-pos}), and so does the
 normalisation (S5) for $n \ge 2$: covering the Euclidean unit ball of
 $\mathbb{R}^{n+1}$ by balls of radius $< 1$ takes only $n + 2$ of them, and
-$2^n \ge n + 2$ from $n = 2$ on, so $e_n(\mathrm{id}_{\ell_2^{n+1}}) < 1$.
+$2^n \ge n + 2$ from $n = 2$ on, so $e_n(\mathrm{id}_{\ell_2^{n+1}}) < 1$
+(a remark, not formalised here).
 
 \begin{theorem}
 \label{thm:entropy-compact}

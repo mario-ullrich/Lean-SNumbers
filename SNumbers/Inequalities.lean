@@ -25,7 +25,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 Pietsch's classical extremality result: among all `s`-number sequences, the
 **Hilbert numbers** `hₙ` are the smallest and the **approximation numbers**
 `aₙ` are the largest. This file collects the comparison statements that hold
-for operators between **arbitrary** `𝕜`-Banach spaces.
+for operators between **arbitrary** normed `𝕜`-spaces.
 
 ## Main results
 
@@ -379,7 +379,7 @@ We now formalise the bound
 
 between the approximation numbers and the Gelfand / Kolmogorov numbers.
 See the module docstring for the overall strategy. We work over an
-`RCLike` field with `S : X →L[𝕜] Y` between Banach spaces.
+`RCLike` field with `S : X →L[𝕜] Y` between normed spaces.
 -/
 
 variable [CompleteSpace X] [CompleteSpace Y]

@@ -992,7 +992,7 @@ theorem approximationNumber_le_two_mul_entropyNumber (T : H₁ →L[𝕜] H₂) 
 end Hilbert
 
 /-- **The Hilbert-entropy bound** `hₙ(S) ≤ 2·eₙ(S)`, for operators between
-arbitrary Banach spaces. Every factorisation `B ∘ S ∘ A` over `ℓ₂` satisfies
+arbitrary normed spaces. Every factorisation `B ∘ S ∘ A` over `ℓ₂` satisfies
 `aₙ(B∘S∘A) ≤ 2·eₙ(B∘S∘A) ≤ 2·‖B‖·eₙ(S)·‖A‖`, and `hₙ` is the supremum of
 `aₙ(B∘S∘A)/(‖B‖‖A‖)`. -/
 theorem hilbertNumber_le_two_mul_entropyNumber (S : X →L[𝕜] Y) (n : ℕ) :
