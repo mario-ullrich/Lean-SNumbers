@@ -11,7 +11,6 @@ public import SNumbers.Bernstein
 public import SNumbers.Gelfand
 public import SNumbers.Kolmogorov
 public import SNumbers.SingularValuesFinDim
-public import BasicResults.Determinant
 public import BasicResults.GarlingGordon
 public import BasicResults.KadetsSnobar
 public import Mathlib.Analysis.Normed.Module.HahnBanach

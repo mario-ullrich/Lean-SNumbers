@@ -418,12 +418,6 @@ private lemma diagExp_eq (hpq : p < q) (hq : q ≠ ∞) :
   have hQ : (0 : ℝ) < q.toReal := toReal_pos_of_ne_top hq
   rw [diagExp, div_sub_div _ _ hP.ne' hQ.ne', one_mul, mul_one, inv_div]
 
-/-- The defining product identity `r·(q−p) = p·q`, the source of `hexp1`/`hexp2`. -/
-private lemma diagExp_mul (hpq : p < q) (hq : q ≠ ∞) :
-    diagExp p q * (q.toReal - p.toReal) = p.toReal * q.toReal := by
-  have hPQ : p.toReal < q.toReal := toReal_lt hpq hq
-  rw [diagExp_eq hpq hq, div_mul_cancel₀ _ (sub_ne_zero.mpr hPQ.ne')]
-
 /-- `(1 + r/q)·p = r` (drives the numerator equality in the ratio lemma). -/
 private lemma diagExp_hexp1 (hpq : p < q) (hq : q ≠ ∞) :
     (1 + diagExp p q / q.toReal) * p.toReal = diagExp p q := by

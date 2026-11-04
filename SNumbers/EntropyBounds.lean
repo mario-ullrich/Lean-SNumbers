@@ -276,22 +276,6 @@ The entropy numbers satisfy the axioms (S1)–(S3) of an s-number sequence: (S1)
 additivity and multiplicativity. They fail the rank axiom (S4): `eₙ(S) > 0` for every
 `S ≠ 0`. In Pietsch's terminology they are pseudo-s-numbers. -/
 
-/-- If `‖S x‖ ≤ ε` for every `x` in the closed unit ball, then `‖S‖ ≤ ε`: rescale a
-nonzero `x` to norm `1`. -/
-private lemma norm_le_of_forall_norm_le_one {S : X →L[𝕜] Y} {ε : ℝ} (hε : 0 ≤ ε)
-    (h : ∀ x : X, ‖x‖ ≤ 1 → ‖S x‖ ≤ ε) : ‖S‖ ≤ ε := by
-  refine S.opNorm_le_bound hε fun x => ?_
-  rcases eq_or_ne x 0 with rfl | hx
-  · simp
-  have hxpos : 0 < ‖x‖ := norm_pos_iff.mpr hx
-  have hc : ‖((‖x‖⁻¹ : ℝ) : 𝕜)‖ = ‖x‖⁻¹ := by
-    rw [RCLike.norm_ofReal, abs_of_pos (inv_pos.mpr hxpos)]
-  have h1 := h (((‖x‖⁻¹ : ℝ) : 𝕜) • x) (by rw [norm_smul, hc, inv_mul_cancel₀ hxpos.ne'])
-  rw [map_smul, norm_smul, hc] at h1
-  calc ‖S x‖ = ‖x‖ * (‖x‖⁻¹ * ‖S x‖) := by field_simp
-    _ ≤ ‖x‖ * ε := mul_le_mul_of_nonneg_left h1 hxpos.le
-    _ = ε * ‖x‖ := mul_comm _ _
-
 /-- A single closed ball that covers `S(B_X)` has radius at least `‖S‖`: with `S x` it
 contains `-S x`, so `2 ‖S x‖ ≤ 2ε`. -/
 lemma norm_le_of_mem_entropySet_zero {S : X →L[𝕜] Y} {ε : ℝ} (hε : ε ∈ entropySet S 0) :
@@ -303,7 +287,7 @@ lemma norm_le_of_mem_entropySet_zero {S : X →L[𝕜] Y} {ε : ℝ} (hε : ε �
     simp only [Set.mem_iUnion, Metric.mem_closedBall, exists_prop, dist_eq_norm] at hz'
     obtain ⟨y, hy, hd⟩ := hz'
     exact ⟨y, by simpa using hy, hd⟩
-  refine norm_le_of_forall_norm_le_one hε0.le fun x hx => ?_
+  refine S.opNorm_le_of_unit_closedBall fun x hx => ?_
   obtain ⟨y, hy, hd⟩ := hmem x hx
   obtain ⟨y', hy', hd'⟩ := hmem (-x) (by rwa [norm_neg])
   have hN1 : N.card ≤ 1 := by simpa using hN

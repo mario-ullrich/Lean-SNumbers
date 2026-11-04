@@ -138,27 +138,6 @@ private lemma svd_sigma_eq_zero_of_finrank_le {σ : ℕ → ℝ} {u : ℕ → H�
 
 /-! ### Diagonalisation of the Gram operator and its eigenspaces -/
 
-omit [Nontrivial H₁] [Nontrivial H₂] in
-/-- **Diagonalisation of `S* ∘ S`.** Mapping the Schmidt `HasSum` through the
-adjoint, `(S* ∘ S) x = ∑ₖ σₖ² ⟪uₖ, x⟫ uₖ`. -/
-private lemma svd_gram_hasSum {S : H₁ →L[𝕜] H₂} {σ : ℕ → ℝ} {u : ℕ → H₁} {v : ℕ → H₂}
-    (hv : SVD.OrthonormalOrZero 𝕜 v) (hvt : ∀ k, σ k ≠ 0 → v k ≠ 0)
-    (hsum : ∀ x, HasSum (fun k => ((σ k : 𝕜) * inner 𝕜 (u k) x) • v k) (S x)) (x : H₁) :
-    HasSum (fun k => ((σ k : 𝕜) ^ 2 * inner 𝕜 (u k) x) • u k)
-      ((LinearMap.adjoint (S : H₁ →ₗ[𝕜] H₂) ∘ₗ (S : H₁ →ₗ[𝕜] H₂)) x) := by
-  have h := (LinearMap.adjoint (S : H₁ →ₗ[𝕜] H₂)).toContinuousLinearMap.hasSum (hsum x)
-  have hfun : (fun k => (LinearMap.adjoint (S : H₁ →ₗ[𝕜] H₂)).toContinuousLinearMap
-        (((σ k : 𝕜) * inner 𝕜 (u k) x) • v k))
-      = fun k => ((σ k : 𝕜) ^ 2 * inner 𝕜 (u k) x) • u k := by
-    funext k
-    rw [map_smul, LinearMap.coe_toContinuousLinearMap', svd_adjoint_apply hv hvt hsum k, smul_smul]
-    congr 1; ring
-  have hval : (LinearMap.adjoint (S : H₁ →ₗ[𝕜] H₂)).toContinuousLinearMap (S x)
-      = (LinearMap.adjoint (S : H₁ →ₗ[𝕜] H₂) ∘ₗ (S : H₁ →ₗ[𝕜] H₂)) x := by
-    rw [LinearMap.comp_apply, ContinuousLinearMap.coe_coe, LinearMap.coe_toContinuousLinearMap']
-  rw [hfun, hval] at h
-  exact h
-
 /-- **An antitone tuple is determined by its multiplicities.** Two antitone
 `f, g : Fin m → ℝ` with `#{i | f i = ν} = #{i | g i = ν}` for every `ν` are
 equal: their `ofFn` lists are sorted (`≥`) and have equal counts, hence are

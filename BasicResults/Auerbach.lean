@@ -215,12 +215,6 @@ private theorem isBasis_of_det_ne_zero {n : ℕ} (b₀ : Basis (Fin n) ℝ V)
     LinearIndependent ℝ e ∧ Submodule.span ℝ (Set.range e) = ⊤ :=
   (b₀.is_basis_iff_det).mpr (isUnit_iff_ne_zero.mpr h_det)
 
-omit [FiniteDimensional ℝ V] in
-/-- If `b₀.det e ≠ 0`, the vectors `e` are linearly independent. -/
-private theorem linearIndependent_of_det_ne_zero {n : ℕ} (b₀ : Basis (Fin n) ℝ V)
-    (e : Fin n → V) (h_det : b₀.det e ≠ 0) : LinearIndependent ℝ e :=
-  (isBasis_of_det_ne_zero b₀ e h_det).1
-
 /-- The basis of `V` obtained from a family `e` with nonzero determinant.
     Built directly from independence and spanning via `Basis.mk`, so it needs
     neither a dimension hypothesis nor nonemptiness of the index type. -/

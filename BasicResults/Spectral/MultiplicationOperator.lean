@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.MeasureTheory.Function.Holder
 
 /-!
 # The multiplication operator `M_f` on `L²`
@@ -41,9 +42,10 @@ representation; nothing in the `s`-numbers chain depends on it.
   real-valued; with `mulL2_mul` this makes an indicator multiplier `M_𝟙` an
   orthogonal projection.
 
-Mathlib reuse: Hölder's inequality for `L^∞ · L²`
-(`eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm`), the `MemLp.toLp` /
-`MemLp.coeFn_toLp` interface to `Lp`, and `LinearMap.mkContinuous`.
+Mathlib reuse: the Hölder map `ContinuousLinearMap.holderL` for the scalar
+product at the exponents `(∞, 2, 2)`, Hölder's inequality for `L^∞ · L²`
+(`eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm`), and the `MemLp.toLp` /
+`MemLp.coeFn_toLp` interface to `Lp`.
 -/
 
 @[expose] public section
@@ -66,48 +68,29 @@ theorem memLp_mul_left {f : α → 𝕜} (hf : MemLp f ⊤ μ) (g : Lp 𝕜 2 μ
     (ENNReal.mul_lt_top hf.eLpNorm_lt_top (Lp.memLp g).eLpNorm_lt_top)
 
 /-- The **multiplication operator** `M_f : L²(μ) →L[𝕜] L²(μ)`, `g ↦ f • g`,
-for an essentially bounded measurable scalar function `f` (`hf : MemLp f ⊤ μ`). -/
+for an essentially bounded measurable scalar function `f` (`hf : MemLp f ⊤ μ`).
+It is Mathlib's Hölder map `holderL` for the scalar product, applied to the class
+of `f` in `L^∞`. -/
 noncomputable def mulL2 (f : α → 𝕜) (hf : MemLp f ⊤ μ) : Lp 𝕜 2 μ →L[𝕜] Lp 𝕜 2 μ :=
-  LinearMap.mkContinuous
-    { toFun := fun g => (memLp_mul_left hf g).toLp (f • ⇑g)
-      map_add' := fun g₁ g₂ => by
-        refine Lp.ext ?_
-        filter_upwards [MemLp.coeFn_toLp (memLp_mul_left hf (g₁ + g₂)),
-          Lp.coeFn_add ((memLp_mul_left hf g₁).toLp (f • ⇑g₁))
-            ((memLp_mul_left hf g₂).toLp (f • ⇑g₂)),
-          MemLp.coeFn_toLp (memLp_mul_left hf g₁),
-          MemLp.coeFn_toLp (memLp_mul_left hf g₂),
-          Lp.coeFn_add g₁ g₂] with x h1 h2 h3 h4 h5
-        simp only [h1, h2, h3, h4, h5, Pi.smul_apply', Pi.add_apply, smul_add]
-      map_smul' := fun c g => by
-        refine Lp.ext ?_
-        filter_upwards [MemLp.coeFn_toLp (memLp_mul_left hf (c • g)),
-          Lp.coeFn_smul c ((memLp_mul_left hf g).toLp (f • ⇑g)),
-          MemLp.coeFn_toLp (memLp_mul_left hf g),
-          Lp.coeFn_smul c g] with x h1 h2 h3 h4
-        simp only [h1, h2, h3, h4, RingHom.id_apply, Pi.smul_apply, Pi.smul_apply']
-        exact smul_comm (f x) c _ }
-    ((eLpNorm f ⊤ μ).toReal)
-    (fun g => by
-      show ‖(memLp_mul_left hf g).toLp (f • ⇑g)‖ ≤ (eLpNorm f ⊤ μ).toReal * ‖g‖
-      rw [Lp.norm_def, eLpNorm_congr_ae (MemLp.coeFn_toLp (memLp_mul_left hf g))]
-      calc (eLpNorm (f • ⇑g) 2 μ).toReal
-          ≤ (eLpNorm f ⊤ μ * eLpNorm (⇑g) 2 μ).toReal :=
-            ENNReal.toReal_mono
-              (ENNReal.mul_lt_top hf.eLpNorm_lt_top (Lp.memLp g).eLpNorm_lt_top).ne
-              (eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm 2 hf.aestronglyMeasurable)
-        _ = (eLpNorm f ⊤ μ).toReal * (eLpNorm (⇑g) 2 μ).toReal := ENNReal.toReal_mul
-        _ = (eLpNorm f ⊤ μ).toReal * ‖g‖ := by rw [← Lp.norm_def])
+  (ContinuousLinearMap.mul 𝕜 𝕜).holderL μ ⊤ 2 2 (hf.toLp f)
 
 /-- **Defining identity.** As an a.e. function, `M_f g` is `f • g`. -/
 theorem mulL2_coeFn (f : α → 𝕜) (hf : MemLp f ⊤ μ) (g : Lp 𝕜 2 μ) :
-    ⇑(mulL2 f hf g) =ᵐ[μ] f • ⇑g :=
-  MemLp.coeFn_toLp (memLp_mul_left hf g)
+    ⇑(mulL2 f hf g) =ᵐ[μ] f • ⇑g := by
+  filter_upwards [(ContinuousLinearMap.mul 𝕜 𝕜).coeFn_holder (r := 2) (hf.toLp f) g,
+    MemLp.coeFn_toLp hf] with x h1 h2
+  simp [mulL2, h1, h2]
 
 /-- **Operator-norm bound.** `‖M_f‖ ≤ ‖f‖∞` (the essential supremum of `f`). -/
 theorem mulL2_opNorm_le (f : α → 𝕜) (hf : MemLp f ⊤ μ) :
-    ‖mulL2 f hf‖ ≤ (eLpNorm f ⊤ μ).toReal :=
-  LinearMap.mkContinuous_norm_le _ ENNReal.toReal_nonneg _
+    ‖mulL2 f hf‖ ≤ (eLpNorm f ⊤ μ).toReal := by
+  calc ‖mulL2 f hf‖
+      ≤ ‖(ContinuousLinearMap.mul 𝕜 𝕜).holderL μ ⊤ 2 2‖ * ‖hf.toLp f‖ :=
+        ContinuousLinearMap.le_opNorm _ _
+    _ ≤ 1 * ‖hf.toLp f‖ := by
+        gcongr
+        exact (ContinuousLinearMap.norm_holderL_le _).trans (ContinuousLinearMap.opNorm_mul_le _ _)
+    _ = (eLpNorm f ⊤ μ).toReal := by rw [one_mul, Lp.norm_toLp]
 
 /-- The product of two essentially bounded functions is essentially bounded. -/
 theorem memLp_mul_top {f g : α → 𝕜} (hf : MemLp f ⊤ μ) (hg : MemLp g ⊤ μ) :
