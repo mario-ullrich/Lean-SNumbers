@@ -361,8 +361,7 @@ $M := \ker S$, which is
 closed with $\operatorname{codim} M = \operatorname{rank} S \le n$ and
 $S \circ \iota_M = 0$. For (S5$'$), the inclusion $\iota_M$ is an isometry,
 so the identity restricted to any nontrivial $M$ has norm $1$, and
-$\operatorname{codim} M \le n < \dim X$ forces $M \neq \{0\}$. Formalised
-in \texttt{Gelfand.lean}.
+$\operatorname{codim} M \le n < \dim X$ forces $M \neq \{0\}$.
 \end{proof}
 
 \section{Kolmogorov numbers $d_n$}
@@ -609,9 +608,8 @@ supremum.
 \chapter{Basic auxiliary results}
 \label{ch:basic-results}
 
-The companion library \texttt{BasicResults} (sibling of \texttt{SNumbers})
-collects generic functional-analysis results that are independent of the
-s-numbers framework: Auerbach's lemma (this chapter), the singular value
+The companion library \texttt{BasicResults} collects general
+functional-analysis results that Mathlib lacks: Auerbach's lemma (this chapter), the singular value
 decomposition of compact operators (Chapter~\ref{ch:svd}), determinant
 identities and the bordered-determinant formula, John's ellipsoid with the
 Kadets--Snobar and Garling--Gordon projection theorems
@@ -636,13 +634,11 @@ the basis and dual functionals from the maximiser.
 \label{ch:svd}
 
 The singular value decomposition (Schmidt representation) of a compact
-operator between Hilbert spaces is formalised in \texttt{BasicResults.SVD},
-via the \emph{singular-value iteration} (repeatedly peeling off the top
-singular pair). The auxiliary class of \emph{approximable} operators (those
-whose approximation numbers $a_n$ tend to zero) and its identification with
-the compact operators on Hilbert spaces live in the separate
-\texttt{AddOns} library; this split avoids relying on any
-approximation-property hypothesis on the underlying space.
+operator between Hilbert spaces comes from the \emph{singular-value
+iteration}, which repeatedly peels off the top singular pair. The chapter
+starts with the \emph{approximable} operators, those whose approximation
+numbers $a_n$ tend to zero, and ends by identifying them with the compact
+operators on Hilbert spaces.
 
 \section{Approximable operators}
 \label{sec:svd-approximable}
@@ -804,10 +800,6 @@ orthonormal after their zero terms are removed. Then $S u_k = a_k(S)\, v_k$ give
 $(B \circ S \circ A) e_k = a_k(S)\, e_k$ for $0 \le k \le n$.
 \end{proof}
 
-This factorisation needs only the top $n+1$ singular pairs (a finite
-truncation, a sibling of the full SVD rather than a corollary), but,
-pinning the \emph{exact} values $a_k$, it requires $S$ compact.
-
 \begin{theorem}
 \label{thm:scalar-factorisation}
 \lean{SVD.exists_scalar_factorisation}
@@ -828,11 +820,6 @@ its range, and composing it with the orthogonal projection onto that range gives
 a contraction $B$ with $B \circ S \circ A = c \cdot \mathrm{id}_{\ell_2^{n+1}}$.
 No compactness is used.
 \end{proof}
-
-Unlike the diagonal factorisation this holds for \emph{arbitrary} bounded
-$S$ (no compactness): the strict inequality $c < a_n(S)$ needs only an
-$(n+1)$-dimensional subspace on which $\|S x\| \ge c\|x\|$, which exists for
-every bounded operator.
 
 \section{Compact $\Leftrightarrow$ approximable on Hilbert spaces}
 \label{sec:svd-compact-equiv}
@@ -1332,9 +1319,7 @@ $\varphi(n) = o(n)$ (Corollary~\ref{cor:l1-linf-order-optimal}).
 This chapter computes the s-numbers of three concrete families of
 operators. The finite-dimensional examples, the identity between
 $\ell_p$-spaces and the diagonal operators, are the standard test cases
-of the theory; the inclusion $\ell_1 \to \ell_\infty$ shows that the linear
-factor $n+1$ in the maximal difference theorem
-(Theorem~\ref{thm:maximal-difference}) cannot be improved in order. The
+of the theory; the third is the inclusion $\ell_1 \to \ell_\infty$. The
 chapter is a leaf of the development: it consumes the general theory and
 nothing depends on it. Throughout, $\mathbb{K} \in \{\mathbb{R},
 \mathbb{C}\}$, and $\ell_p^m$ denotes $\mathbb{K}^m$ with the
@@ -1516,10 +1501,7 @@ natural inclusion
 \[
   I \colon \ell_1 \to \ell_\infty, \qquad (x_j)_j \mapsto (x_j)_j ,
 \]
-a contraction which is \emph{not} compact. Everything here is formalised in
-\texttt{IdentityL1Linfty.lean}, with the two little Grothendieck bounds in
-\texttt{LittleGrothendieck.lean} and the product estimate, a general
-Hilbert-space result, in \texttt{SVD.lean}.
+a contraction which is \emph{not} compact.
 
 \subsection{Ingredients}
 \label{sec:l1-linf-ingredients}
@@ -1770,8 +1752,6 @@ which is at most $c_n(I)$ by Proposition~\ref{prop:l1-linf-gelfand}.
 Two further structural properties of an s-number sequence, from Pietsch's
 theory, single out the Gelfand and Kolmogorov numbers. They concern the
 behaviour of $s_n$ under composition with two distinguished classes of maps.
-Everything in this chapter is fully formalised in
-\texttt{Injectivity.lean}.
 
 \begin{definition}[Metric injection]
 \label{def:metric-injection}
@@ -1916,9 +1896,7 @@ properties, in the strong additive and multiplicative form of
 Theorems~\ref{thm:entropy-additive} and~\ref{thm:entropy-multiplicative}: they
 are a pseudo-\textup{s}-number sequence
 (Definition~\ref{def:pseudo-s-number-sequence},
-Theorem~\ref{thm:entropy-pseudo}). Everything in this chapter is formalised
-in \texttt{Entropy.lean}, over a non-trivially normed field
-$\mathbb{K}$ unless stated otherwise.
+Theorem~\ref{thm:entropy-pseudo}).
 
 \begin{definition}[Entropy number]
 \label{def:entropy-number}
@@ -2086,9 +2064,7 @@ terms of $e_n$ give
 ``compact $\Rightarrow$ decay'', and a lower bound for $e_n$ gives the sharp
 comparison. Through Corollary~\ref{cor:all-snumbers-bound} the bound for $h_n$
 extends to every s-number sequence (Section~\ref{sec:all-snumbers-entropy}).
-The comparisons are formalised in \texttt{EntropyBounds.lean},
-the compactness criteria in \texttt{AddOns/Compact.lean}, both over
-$\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$.
+Throughout this chapter $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$.
 
 \section{Covering estimates}
 \label{sec:covering-estimates}

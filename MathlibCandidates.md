@@ -1,7 +1,6 @@
 # Candidates for Mathlib
 
-Much of the project is general functional analysis that Mathlib currently
-lacks, kept here only because the s-numbers need it. Grouped by topic, with the
+Much of the project is general functional analysis that Mathlib lacks, kept here only because the s-numbers need it. Grouped by topic, with the
 main declarations:
 
 * **Determinants** (`BasicResults/Determinant.lean`, entirely in Mathlib
@@ -58,10 +57,10 @@ main declarations:
   norm-preserving complexification of operators (`Complexification.complexify`).
 * **Multiplication operators on `L²`**
   (`BasicResults/Spectral/MultiplicationOperator.lean`, already in the
-  `MeasureTheory` namespace): `Mf : L² → L²` for essentially bounded `f`, with
-  multiplicativity and self-adjointness for real `f`. The norm bound
-  `‖Mf‖ ≤ ‖f‖_∞` follows from Mathlib's `ContinuousLinearMap.holderL` at the
-  Hölder triple `(∞, 2, 2)`.
+  `MeasureTheory` namespace): `Mf : L² → L²` for essentially bounded `f`,
+  defined as Mathlib's `ContinuousLinearMap.holderL` at the Hölder triple
+  `(∞, 2, 2)`, with the a.e. identity `Mf g = f • g`, multiplicativity,
+  unitality and self-adjointness for real `f`.
 * **Spectral toolkit** (`BasicResults/Spectral/`): monotone convergence for
   positive operators (`exists_tendsto_of_antitone_isPositive`), the Cauchy
   estimate `‖Ax‖² ≤ ‖A‖·re⟨Ax,x⟩`, commutation with the continuous functional
@@ -85,7 +84,7 @@ main declarations:
   `∑ ‖Beⱼ‖² ≤ ‖B‖²` for `B : ℓ_∞ → H` and `∑ ‖rowⱼ‖² ≤ ‖A‖²` for `A : H → ℓ₁`.
 * **The `ℓ₁` quotient** (`SNumbers/KolmogorovLifting.lean`): the summation map
   `Q_X : ℓ¹(B_X) →L[𝕜] X`, `α ↦ ∑' x, α x • x`, with `‖Q_X‖ ≤ 1`, the
-  basis-vector identity `Q_single`, the norm identity `‖B ∘ Q_X‖ = ‖B‖`
+  basis-vector identity `Q_single`, the norm bound `‖B‖ ≤ ‖B ∘ Q_X‖`
   (`norm_le_norm_comp_Q`), and the lifting `liftA` / `Q_comp_liftA`. Mathlib
   has only the vector-valued `lp.tsumCLM` and `lp.mapCLM`, which `Q_X` factors
   through.

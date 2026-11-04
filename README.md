@@ -68,8 +68,9 @@ Throughout, `T : X → Y` is a bounded operator between normed spaces over `ℝ`
   (`SNumbers.approximationNumber_le_mul_hilbertNumber`,
   `SNumbers.approximationNumber_le_e_mul_hilbertNumber`). Hence
   `sₙ(T) ≤ e · (n+1) · tₙ(T)` for any two s-number sequences `s`, `t`
-  (`SNumbers.sn_le_e_mul_tn`), which solves the Mityagin–Henkin conjecture up to
-  the constant `e`, i.e., `dₙ(T) ≤ e · (n+1) · bₙ(T)`
+  (`SNumbers.sn_le_e_mul_tn`), the conjecture of Carl and Pietsch up to the
+  constant `e`; in particular `max(cₙ(T), dₙ(T)) ≤ e · (n+1) · bₙ(T)`, the
+  Mityagin–Henkin conjecture up to `e`
   (`SNumbers.max_gelfandNumber_kolmogorovNumber_le_e_mul_bernsteinNumber`).
 * **The factor `n+1` is order-optimal.** For the inclusion `I : ℓ₁ → ℓ_∞`,
   `hₙ(I) = 1/(n+1)` and `((n+1)/2) · hₙ(I) ≤ cₙ(I)`
@@ -77,7 +78,8 @@ Throughout, `T : X → Y` is a bounded operator between normed spaces over `ℝ`
   `SNumbers.L1Linf.mul_hilbertNumber_le_gelfandNumber`).
 * **Schmidt representation.** A compact operator `S : H₁ → H₂` between Hilbert
   spaces is `S = ∑ₖ σₖ · ⟨uₖ, ·⟩ vₖ` with `σₖ = aₖ(S)` decreasing to `0` and
-  orthonormal systems `(uₖ)`, `(vₖ)` (`SVD.IsCompactOperator.SVD`).
+  systems `(uₖ)`, `(vₖ)` that are orthonormal after their zero terms are removed
+  (`SVD.IsCompactOperator.SVD`, `SVD.svd_sigma_eq_approx`).
 * **John's ellipsoid.** In John position, `id = ∑ᵢ cᵢ · ⟨uᵢ, ·⟩ uᵢ` over contact
   points `uᵢ` with `cᵢ ≥ 0` and `∑ᵢ cᵢ = dim` (`John.john_decomposition`). Hence
   the Kadets–Snobar theorem: every `n`-dimensional subspace of a normed space is
@@ -110,8 +112,7 @@ checked at commit
 
 Three libraries. `SNumbers` holds the theory: the axioms, the five classical
 sequences, the inequalities between them, entropy numbers, and the examples.
-`BasicResults` holds general functional analysis the theory consumes and Mathlib
-lacks: the SVD of compact operators, determinant identities, John's ellipsoid,
+`BasicResults` holds general functional analysis that Mathlib lacks: the SVD of compact operators, determinant identities, John's ellipsoid,
 Auerbach's lemma, and a spectral toolkit; [MathlibCandidates.md](MathlibCandidates.md)
 lists what could be upstreamed. `AddOns` measures compactness by s-numbers.
 

@@ -20,8 +20,8 @@ name = "BasicResults"
 name = "AddOns"
 
 # Submission surfaces for the Palomar registry, one directory per registered result.
-# Kept out of `defaultTargets` on purpose: a plain `lake build` then behaves exactly as
-# before and never compiles the Challenge modules, whose `sorry` placeholders are required
+# Kept out of `defaultTargets` on purpose: a plain `lake build` never compiles the
+# Challenge modules, whose `sorry` placeholders are required
 # by the submission format. Build them explicitly with `lake build Palomar`.
 #
 # The globs make every module under `Palomar/` its own root. A Challenge and its Solution

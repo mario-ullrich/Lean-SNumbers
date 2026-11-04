@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Determinant
 
 /-!
-# Determinant facts: adjoint, singular values, diagonal and bordered matrices
+# Determinant facts: adjoint, diagonal and bordered matrices
 
 * `LinearMap.det_adjoint`: `det T* = conj (det T)`, for an endomorphism of a
   finite-dimensional inner product space. In an orthonormal basis the matrix of

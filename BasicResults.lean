@@ -37,8 +37,8 @@ that support the s-numbers framework:
   (`SVD.mul_approximationNumber_le_of_factorization`).
   Following Pietsch, *Eigenvalues and s-numbers*, §2.11.
 * `BasicResults.Determinant`: elementary determinant facts:
-  `det T* = conj (det T)` and `‖det T‖ = ∏ₖ σₖ` for endomorphisms of a
-  finite-dimensional inner product space, the determinant of an endomorphism
+  `det T* = conj (det T)` for endomorphisms of a finite-dimensional inner
+  product space, the determinant of an endomorphism
   diagonal in a basis, and the bordered determinant (column-operation Schur
   formula, over any commutative ring, no invertibility).
 * `BasicResults.GarlingGordon` / `BasicResults.KadetsSnobar`: the
@@ -50,8 +50,7 @@ that support the s-numbers framework:
   over any `RCLike 𝕜`. The maximal-volume inscribed ellipsoid
   exists (`John.exists_maxVolume`), the John decomposition of identity
   (`John.john_decomposition`) is established by the classical variational
-  argument, and Kadets–Snobar follows: `John.exists_projection` gives a
-  projection onto any finite-dimensional subspace with `‖P‖ ≤ √(dim)`.
+  argument.
 * `BasicResults.LittleGrothendieck`: sign averaging in an inner product space
   (`∑_j ‖w_j‖² ≤ M²` whenever every signed sum `∑_j ±w_j` has norm `≤ M`) and its
   two consequences: `∑_j ‖B e_j‖² ≤ ‖B‖²` for `B : ℓ_∞ → H` (little Grothendieck
@@ -82,9 +81,8 @@ pipeline:
 * `RealProjection`: the spectral projection over `ℝ`, by complexifying and restricting.
 * `Representation`: the uniform `RCLike` spectral projection (realify → complexify
   → lift) and the lower-bound subspace `(★)`.
-* `MultiplicationOperator`, independent of the others: the multiplication operator `M_f` on `L²`.
-  The seed of an alternative (multiplication-form) route to the spectral theorem; **not** used by
-  the current development.
+* `MultiplicationOperator`, independent of the others: the multiplication operator `M_f` on `L²`,
+  the seed of the multiplication-form route to the spectral theorem.
 
 Each module here (especially `Complexification`) is a candidate for upstreaming to Mathlib.
 -/

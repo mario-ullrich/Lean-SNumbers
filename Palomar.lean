@@ -24,7 +24,7 @@ into a common module: the Challenge repeats the definitions the statements rest 
 the Solution receives the very same definitions through `SNumbers`, so a shared environment
 would see each of them twice. Comparator compiles the two against separate environments for
 exactly this reason. Hence this module imports nothing, and the library is built from the
-glob `Palomar.+`.
+globs `Palomar` and `Palomar.+` (see `lakefile.toml`).
 
 This library is deliberately absent from `defaultTargets`, so a plain `lake build` behaves
 exactly as it does without it. Build these modules with `lake build Palomar`.

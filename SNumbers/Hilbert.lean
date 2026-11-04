@@ -210,7 +210,7 @@ lemma hilbertNumber_comp_comp_le (A₀ : W →L[𝕜] X) (S : X →L[𝕜] Y) (B
 
 /-! ### (S4) Vanishing on low rank
 
-Now that `ℓ₂ = L2 𝕜` lives in the same universe as `X` and `Y`, the rank
+Since `ℓ₂ = L2 𝕜` lives in the same universe as `X` and `Y`, the rank
 comparison is the universe-monomorphic `ContinuousLinearMap.rank_comp_comp_le`
 and the proof is immediate. -/
 
