@@ -442,7 +442,7 @@ the Kolmogorov numbers, in \texttt{KolmogorovLifting.lean}. They are
 defined only for operators on Banach spaces, so they are no s-number
 sequence in the sense of Definition~\ref{def:s-number-sequence}; on Banach
 spaces they satisfy the axioms one by one, and Pietsch's identity
-(Theorem~\ref{thm:pietsch-identity}) shows $d^Q_n = d_n$.
+(Theorem~\ref{thm:kolmogorov-as-approximation}) shows $d^Q_n = d_n$.
 
 \begin{theorem}
 \label{thm:kolmogorov-lifting}
@@ -476,7 +476,7 @@ hold over every non-trivially normed field.
 \end{proof}
 
 \begin{theorem}[Pietsch's identity]
-\label{thm:pietsch-identity}
+\label{thm:kolmogorov-as-approximation}
 \lean{SNumbers.kolmogorovNumber_eq_approx}
 \leanok
 \uses{def:approximation-number, def:kolmogorov-number}
@@ -613,12 +613,12 @@ functional-analysis results that Mathlib lacks: Auerbach's lemma (this chapter),
 decomposition of compact operators (Chapter~\ref{ch:svd}), determinant
 identities and the bordered-determinant formula, John's ellipsoid with the
 Kadets--Snobar and Garling--Gordon projection theorems
-(Section~\ref{sec:john-ellipsoid}), the little Grothendieck bounds
+(Section~\ref{sec:max-volume-ellipsoid}), the little Grothendieck bounds
 (Section~\ref{sec:l1-linf-ingredients}), and the spectral projection
 underlying the Hilbert-space uniqueness theorem.
 
 \begin{theorem}[Auerbach's lemma]
-\label{thm:auerbach}
+\label{thm:unit-biorthogonal-basis}
 \lean{exists_isAuerbachBasis}
 \leanok
 Every finite-dimensional normed space over $\mathbb{R}$ admits a basis $(e_i)$ with $\|e_i\| = 1$ whose dual coordinate
@@ -699,7 +699,7 @@ compactness passes to operator-norm limits, $S = \lim_n L_n$ is compact.
 \end{proof}
 
 \section{Schmidt representation}
-\label{sec:svd-schmidt}
+\label{sec:svd-series}
 
 For the rest of this chapter, $H_1, H_2$ are Hilbert spaces over
 $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$.
@@ -723,7 +723,7 @@ continuity $S u = y = \|S\| v$.
 \end{proof}
 
 \begin{theorem}[Schmidt representation]
-\label{thm:schmidt-representation}
+\label{thm:svd-series}
 \lean{SVD.IsCompactOperator.SVD, SVD.svd_sigma_eq_approx}
 \leanok
 \uses{def:approximation-number}
@@ -748,11 +748,11 @@ recurse. The variational characterisation of each $u_k$ forces the $u_k$
 (and dually the $v_k$) to be orthonormal; $\sigma_k \to 0$ follows from
 compactness; and the partial sums converge to $S$ in operator norm because
 the $n$-th residual has norm $\sigma_n$. Eckart--Young
-(Theorem~\ref{thm:eckart-young}) identifies $\sigma_k = a_k(S)$.
+(Theorem~\ref{thm:truncation-attains-approximation}) identifies $\sigma_k = a_k(S)$.
 \end{proof}
 
 \begin{theorem}[Eckart--Young]
-\label{thm:eckart-young}
+\label{thm:truncation-attains-approximation}
 \lean{SVD.IsCompactOperator.truncation_residual_eq_approxNumber}
 \leanok
 \uses{def:approximation-number}
@@ -762,9 +762,9 @@ $\operatorname{rank}(L) \le n$ and $\|S - L\| = a_n(S)$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:schmidt-representation}
+\uses{thm:svd-series}
 Take the truncated SVD $L = \sum_{k < n} a_k(S)\langle u_k, \cdot\rangle v_k$
-from Theorem~\ref{thm:schmidt-representation}, which has rank $\le n$. The
+from Theorem~\ref{thm:svd-series}, which has rank $\le n$. The
 residual $S - L = \sum_{k \ge n} a_k(S)\langle u_k, \cdot\rangle v_k$ acts on the
 orthonormal $(u_k)_{k \ge n}$ with weights $a_k(S) \le a_n(S)$, so its operator
 norm is exactly $a_n(S)$; no rank-$\le n$ operator does better, since $a_n(S)$
@@ -772,7 +772,7 @@ is by definition the infimum of $\|S - L'\|$ over such $L'$.
 \end{proof}
 
 \begin{theorem}
-\label{thm:schmidt-diagonal}
+\label{thm:svd-diagonal-factorisation}
 \lean{SVD.IsCompactOperator.diagonalFactorisation}
 \leanok
 \uses{def:approximation-number}
@@ -790,8 +790,8 @@ $\operatorname{diag}(a_0(S), \dots, a_n(S))$ on $\ell_2^{n+1}$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:schmidt-representation}
-Using the top $n+1$ singular pairs of Theorem~\ref{thm:schmidt-representation},
+\uses{thm:svd-series}
+Using the top $n+1$ singular pairs of Theorem~\ref{thm:svd-series},
 let $A \in \mathcal{L}(\ell_2^{n+1}, H_1)$ send the basis vector $e_k$ to the
 right singular vector $u_k$, and let $B \in \mathcal{L}(H_2, \ell_2^{n+1})$ send
 $y$ to $\sum_{k \le n} \langle v_k, y\rangle e_k$, i.e.\ project onto the span of
@@ -834,10 +834,10 @@ approximable.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:schmidt-representation, thm:eckart-young}
-The Schmidt representation (Theorem~\ref{thm:schmidt-representation}) gives
+\uses{thm:svd-series, thm:truncation-attains-approximation}
+The Schmidt representation (Theorem~\ref{thm:svd-series}) gives
 singular values $\sigma_n \to 0$ which, by Eckart--Young
-(Theorem~\ref{thm:eckart-young}), equal the approximation numbers $a_n(S)$;
+(Theorem~\ref{thm:truncation-attains-approximation}), equal the approximation numbers $a_n(S)$;
 hence $a_n(S) \to 0$. Equivalently, the SVD truncations are finite-rank
 operators converging to $S$ in operator norm.
 \end{proof}
@@ -883,11 +883,11 @@ where $\sigma_n(S)$ are Mathlib's eigenvalue-defined singular values.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:all-eq-on-hilbert, thm:schmidt-representation, thm:eckart-young}
+\uses{thm:all-eq-on-hilbert, thm:svd-series, thm:truncation-attains-approximation}
 The Hilbert-space coincidence (Theorem~\ref{thm:all-eq-on-hilbert}) reduces
 $s_n(S)$ to $a_n(S)$, so it suffices to identify $a_n(S)$ with
 $\sigma_n(S)$. The operator $S$ is compact (finite-dimensional domain), so
-the Schmidt representation (Theorem~\ref{thm:schmidt-representation})
+the Schmidt representation (Theorem~\ref{thm:svd-series})
 applies and its singular values equal the approximation numbers by
 Eckart--Young. On the other hand, the eigenvalues of $S^* S$ are exactly
 the squares of the Schmidt singular values (with the singular vectors as
@@ -919,14 +919,14 @@ $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$:
 
 The two classical projection theorems that drive the forward bound
 (Garling--Gordon and Kadets--Snobar) follow from John's ellipsoid theorem
-(Section~\ref{sec:john-ellipsoid}), whose analytic core is the John
-decomposition of identity (Theorem~\ref{thm:john-decomposition}).
+(Section~\ref{sec:max-volume-ellipsoid}), whose analytic core is the John
+decomposition of identity (Theorem~\ref{thm:contact-point-decomposition}).
 
 \section{John's ellipsoid and the projection theorems}
-\label{sec:john-ellipsoid}
+\label{sec:max-volume-ellipsoid}
 
 The sharp constant $\sqrt{n}$ in both classical projection theorems
-(Theorems~\ref{thm:kadets-snobar} and~\ref{thm:garling-gordon}) rests
+(Theorems~\ref{thm:projection-onto-subspace} and~\ref{thm:projection-along-subspace}) rests
 on \emph{John's ellipsoid theorem} \cite{John48}, which is absent from Mathlib. It is developed
 in \texttt{John.lean} over $\mathbb{K} \in \{\mathbb{R},
 \mathbb{C}\}$ at once, modelling an inscribed ellipsoid as the image $T(B_2)$
@@ -942,7 +942,7 @@ and a Weierstrass-type product bound) are collected separately, as candidates
 for Mathlib.
 
 \begin{theorem}
-\label{thm:john-maxvolume}
+\label{thm:max-volume-ellipsoid}
 \lean{John.exists_maxVolume}
 \leanok
 For a body seminorm $p$ on $\mathbb{K}^k$ equivalent to the Euclidean norm, among
@@ -958,7 +958,7 @@ and has nonzero determinant, so the maximiser does too.
 \end{proof}
 
 \begin{theorem}[John decomposition of identity]
-\label{thm:john-decomposition}
+\label{thm:contact-point-decomposition}
 \lean{John.john_decomposition}
 \leanok
 In John position, that is, when the identity is a maximal-volume feasible operator
@@ -989,7 +989,7 @@ combination.
 \end{proof}
 
 \begin{theorem}[Kadets--Snobar]
-\label{thm:kadets-snobar}
+\label{thm:projection-onto-subspace}
 \lean{SNumbers.exists_projection_range_eq_of_rank_le,
       John.exists_projection}
 \leanok
@@ -999,11 +999,11 @@ $\operatorname{range} P = V$ and $\|P\| \le \sqrt{n}$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:john-maxvolume, thm:john-decomposition}
+\uses{thm:max-volume-ellipsoid, thm:contact-point-decomposition}
 A classical result \cite{KS71}, see also \cite[1.5.5]{Pietsch87}. Put $V$ in
 John position via the maximal-volume ellipsoid
-(Theorem~\ref{thm:john-maxvolume}): the decomposition of identity
-(Theorem~\ref{thm:john-decomposition}) gives contact points $u_i$, unit vectors
+(Theorem~\ref{thm:max-volume-ellipsoid}): the decomposition of identity
+(Theorem~\ref{thm:contact-point-decomposition}) gives contact points $u_i$, unit vectors
 $v_i = M u_i \in V$, and functionals $\varphi_i = \langle u_i, M^{-1}\cdot\rangle$
 of norm $\le 1$, which Hahn--Banach extends to $g_i \in Y^*$ without increasing
 the norm. Then $P = \sum_i c_i\, g_i \otimes v_i$ is the identity on $V$, hence a
@@ -1012,7 +1012,7 @@ $\|P\| \le \sqrt{\dim V} \le \sqrt{n}$.
 \end{proof}
 
 \begin{theorem}[Garling--Gordon]
-\label{thm:garling-gordon}
+\label{thm:projection-along-subspace}
 \lean{SNumbers.exists_projection_ker_eq_of_codim_le,
       John.exists_projection_ker}
 \leanok
@@ -1023,10 +1023,10 @@ $\|P\| \le \sqrt{n} + \varepsilon$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:john-maxvolume, thm:john-decomposition}
-The dual of Kadets--Snobar (Theorem~\ref{thm:kadets-snobar}) \cite{GG71}, see
+\uses{thm:max-volume-ellipsoid, thm:contact-point-decomposition}
+The dual of Kadets--Snobar (Theorem~\ref{thm:projection-onto-subspace}) \cite{GG71}, see
 also \cite[1.7.17]{Pietsch87}. Run the John development
-(Theorems~\ref{thm:john-maxvolume} and~\ref{thm:john-decomposition})
+(Theorems~\ref{thm:max-volume-ellipsoid} and~\ref{thm:contact-point-decomposition})
 on the finite-dimensional dual $(X/M)^*$: the contact points are
 represented by vectors $w_i \in X/M$ with $\|w_i\| \le 1$ (obtained by solving
 the single-dual equation $\Phi^{\mathrm{flip}} w_i = \operatorname{toDual} u_i$,
@@ -1053,9 +1053,9 @@ $a_n(S) \le (1 + \sqrt{n})\,c_n(S)$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:garling-gordon}
+\uses{thm:projection-along-subspace}
 Fix a closed $M \subseteq X$ of codimension $\le n$ with $\|S|_M\|$ near
-$c_n(S)$. By Garling--Gordon (Theorem~\ref{thm:garling-gordon}), for each
+$c_n(S)$. By Garling--Gordon (Theorem~\ref{thm:projection-along-subspace}), for each
 $\varepsilon>0$ choose a projection $P$ with $\ker P = M$ and
 $\|P\| \le \sqrt n + \varepsilon$. Then $L := S \circ P$ has rank
 $\le \operatorname{codim} M \le n$, and $S - L = S \circ (\mathrm{id} - P)$ has
@@ -1075,11 +1075,11 @@ $a_n(S) \le (1 + \sqrt{n})\,d_n(S)$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:kadets-snobar}
+\uses{thm:projection-onto-subspace}
 Dual to the Gelfand half (Theorem~\ref{thm:approx-le-gelfand}). Fix
 $V \subseteq Y$ of dimension $\le n$ with
 $\|\pi_V \circ S\|$ near $d_n(S)$; by Kadets--Snobar
-(Theorem~\ref{thm:kadets-snobar}) choose a projection $P$ onto $V$ with
+(Theorem~\ref{thm:projection-onto-subspace}) choose a projection $P$ onto $V$ with
 $\|P\| \le \sqrt n$. Then $L := P \circ S$ has rank $\le n$, and
 $S - L = (\mathrm{id} - P) \circ S$ factors through the quotient $Y / V$
 (because $\mathrm{id} - P$ vanishes on $V$), so
@@ -1225,13 +1225,13 @@ $\Delta_{n+1}(S) \le h_n(S)\, \Delta_n(S)$.
 \end{lemma}
 \begin{proof}
 \leanok
-\uses{thm:schmidt-diagonal, lem:prod-approx-eq-det}
+\uses{thm:svd-diagonal-factorisation, lem:prod-approx-eq-det}
 For admissible $(A, B)$ and $T := B S A$ on $\ell_2^{n+1}$,
 $|\det T| = \prod_{k \le n} a_k(T)$ (Lemma~\ref{lem:prod-approx-eq-det}).
 The last factor satisfies $a_n(T) \le \|B\|\|A\|\, h_n(S) \le h_n(S)$. For the
 top $n$ factors, the diagonal factorisation
 $B_1 T A_1 = \operatorname{diag}(a_0(T), \dots, a_n(T))$ through contractions
-(Theorem~\ref{thm:schmidt-diagonal}), compressed to the first $n$ coordinates
+(Theorem~\ref{thm:svd-diagonal-factorisation}), compressed to the first $n$ coordinates
 by the coordinate embedding/projection, is itself admissible for
 $\Delta_n(S)$, whence $\prod_{k < n} a_k(T) \le \Delta_n(S)$. Again every
 admissible pair is bounded, so the bound passes to the supremum
@@ -1291,7 +1291,7 @@ Taking $t = b$ and $s = c$ resp.\ $s = d$ gives the \emph{Mityagin--Henkin
 conjecture} \cite{MH}, again up to the constant $e$.
 
 \begin{corollary}[Mityagin--Henkin]
-\label{cor:mityagin-henkin}
+\label{cor:gelfand-kolmogorov-bernstein}
 \lean{SNumbers.max_gelfandNumber_kolmogorovNumber_le_e_mul_bernsteinNumber}
 \leanok
 \uses{def:bernstein-number, def:gelfand-number, def:kolmogorov-number}
@@ -1532,7 +1532,7 @@ and there are $2^{|J|}$ of them.
 \end{proof}
 
 \begin{lemma}[Little Grothendieck bounds]
-\label{lem:little-grothendieck}
+\label{lem:hilbert-schmidt-linf-l1}
 \lean{SNumbers.sum_norm_sq_apply_single_le,
       SNumbers.sum_norm_sq_row_le}
 \leanok
@@ -1568,14 +1568,14 @@ adjoint has to be constructed.
 \end{proof}
 
 The second ingredient is a consequence of the Schmidt representation
-(Theorem~\ref{thm:schmidt-representation}): the quantitative form of the
+(Theorem~\ref{thm:svd-series}): the quantitative form of the
 classical statement that the nuclear norm of a product is at most the product
 of the Hilbert--Schmidt norms of its factors \cite[2.11.23]{Pietsch87}. The
 two Hilbert--Schmidt bounds enter as hypotheses, so neither the
 Hilbert--Schmidt nor the nuclear norm has to be defined.
 
 \begin{lemma}
-\label{lem:bessel-rows}
+\label{lem:row-bound-orthonormal}
 \lean{SVD.sum_norm_sq_apply_le_of_rows}
 \leanok
 Let $S \in \mathcal{L}(H_1, H_2)$ be described by \emph{rows} $w_j \in H_1$,
@@ -1613,7 +1613,7 @@ $(v_k)$ in $H_3$. Then
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:schmidt-representation, thm:eckart-young}
+\uses{thm:svd-series, thm:truncation-attains-approximation}
 Take a Schmidt representation of $T$ with singular values $\sigma_k$ and
 singular vectors $u_k, v_k$; by Eckart--Young $\sigma_n = a_n(T)$, and since
 $\sigma$ is antitone, $(n+1)\sigma_n \le \sum_{k \le n} \sigma_k$. For each $k$
@@ -1681,20 +1681,20 @@ $h_n(I) \le (n+1)^{-1}$ for all $n$.
 \end{theorem}
 \begin{proof}
 \leanok
-\uses{thm:approximable-implies-compact, lem:little-grothendieck, lem:bessel-rows,
+\uses{thm:approximable-implies-compact, lem:hilbert-schmidt-linf-l1, lem:row-bound-orthonormal,
   thm:hs-product-bound}
 Let $A \in \mathcal{L}(\ell_2, \ell_1)$ and $B \in \mathcal{L}(\ell_\infty,
 \ell_2)$ be non-zero; we must bound $a_n(B I A) \le \|A\|\,\|B\|/(n+1)$.
 Factorising $I = J_2 J_1$ with the norm-one inclusions
 $J_1 \colon \ell_1 \to \ell_2$ and $J_2 \colon \ell_2 \to \ell_\infty$, we obtain
 $T := B I A = T_2 T_1$ with $T_1 := J_1 A$ and $T_2 := B J_2$ on $\ell_2$.
-Applying Lemma~\ref{lem:little-grothendieck} to $B$ and to the rows of $A$,
+Applying Lemma~\ref{lem:hilbert-schmidt-linf-l1} to $B$ and to the rows of $A$,
 \[
   \|T_2\|_{HS}^2 = \sum_j \|B e_j\|^2 \le \|B\|^2
   \quad\text{and}\quad
   \|T_1\|_{HS}^2 = \sum_j \|\mathrm{row}_j(A)\|^2 \le \|A\|^2 ,
 \]
-which by Lemma~\ref{lem:bessel-rows} gives the two hypotheses of
+which by Lemma~\ref{lem:row-bound-orthonormal} gives the two hypotheses of
 Theorem~\ref{thm:hs-product-bound} along the singular vectors of $T$. That
 theorem yields $(n+1)\, a_n(T) \le \|A\|\,\|B\|$ \emph{provided $T$ is compact}.
 
@@ -1840,7 +1840,7 @@ term, so the Kolmogorov numbers agree.
 
 On Banach spaces over a complete densely normed field, the Kolmogorov numbers are the
 approximation numbers after the summation map $Q_X : \ell_1(B_X) \to X$
-(Theorem~\ref{thm:pietsch-identity}). Dually, the Gelfand
+(Theorem~\ref{thm:kolmogorov-as-approximation}). Dually, the Gelfand
 numbers are the approximation numbers after a metric injection of the codomain. Let
 $\mathbb{K} \in \{\mathbb{R}, \mathbb{C}\}$ and let
 $J_Y : Y \to \ell_\infty(B_{Y^*})$, $(J_Y y)(\varphi) = \varphi(y)$, be the canonical
@@ -1860,7 +1860,7 @@ norming functional of $y$ (Hahn--Banach) gives $\|J_Y y\| \ge \|y\|$.
 \end{proof}
 
 \begin{theorem}[Pietsch's embedding identity]
-\label{thm:pietsch-embedding}
+\label{thm:gelfand-as-approximation}
 \lean{SNumbers.Embedding.gelfandNumber_eq_approximationNumber}
 \leanok
 \uses{def:approximation-number, def:gelfand-number, lem:canonical-embedding}
@@ -2162,7 +2162,7 @@ $\|m\| \le 2 + \delta$, a bound \emph{independent of the codimension}. Hence
 \]
 which is small for suitable $\varepsilon$ and $\delta$. (Splitting $x$ by a
 projection with kernel $M$ instead would cost the factor $1 + \sqrt{n}$ of
-Garling--Gordon (Theorem~\ref{thm:garling-gordon}), and $\sqrt{n}\, c_n(S)$
+Garling--Gordon (Theorem~\ref{thm:projection-along-subspace}), and $\sqrt{n}\, c_n(S)$
 need not tend to $0$.)
 \end{proof}
 
